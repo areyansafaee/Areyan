@@ -2,281 +2,494 @@
 <!DOCTYPE html>
 <html lang="fa-AF" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251f">
-  <title>افغان‌نما</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>افغان‌نما — AFGHAN NAMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --dark: #10251f;
-      --green: #176b50;
-      --light: #e7f5ed;
-      --text: #172b24;
-      --muted: #718078;
-      --white: #ffffff;
-    }
+<style>
+:root{
+  --night:#10131d;
+  --night2:#171c29;
+  --paper:#f1eee5;
+  --acid:#d8f36a;
+  --blue:#7188ff;
+  --muted:#9298a8;
+  --line:#ffffff19;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--night);
+  color:var(--paper);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+  opacity:.11;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+.shell{width:86%;max-width:1440px;margin:auto}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* Navigation */
+header{
+  height:100px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  z-index:5;
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo{
+  width:46px;height:46px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.logo svg{width:100%;height:100%;overflow:visible}
+.brand-name{
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.brand-name small{
+  display:block;
+  direction:ltr;
+  text-align:right;
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:600;
+  margin-top:1px;
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#b7bac4;
+  font-size:12px;
+}
+.live-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--acid);
+  box-shadow:0 0 15px var(--acid);
+}
 
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f3f7f4;
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+/* Main composition */
+main{
+  min-height:calc(100vh - 166px);
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding:65px 0 90px;
+}
+.hero{
+  width:100%;
+  display:grid;
+  grid-template-columns:1.03fr .97fr;
+  align-items:center;
+  gap:2%;
+  position:relative;
+}
+.copy{
+  position:relative;
+  z-index:3;
+  padding:25px 0;
+  animation:reveal .9s ease both;
+}
+.overline{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--acid);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:38px;
+}
+.overline:before{
+  content:"";
+  width:36px;height:1px;
+  background:var(--acid);
+}
+h1{
+  font-size:clamp(70px,9.7vw,145px);
+  font-weight:900;
+  line-height:1.18;
+  letter-spacing:-8px;
+  color:var(--paper);
+}
+h1 .second{
+  display:block;
+  color:var(--acid);
+  position:relative;
+  width:max-content;
+}
+h1 .second:after{
+  content:"";
+  position:absolute;
+  width:27%;
+  height:7px;
+  background:var(--blue);
+  bottom:9px;
+  right:7px;
+  border-radius:20px;
+}
+.intro{
+  color:#a6aab7;
+  font-size:15px;
+  line-height:2.3;
+  font-weight:300;
+  margin-top:29px;
+  max-width:390px;
+}
+.signature{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:49px;
+}
+.signature-line{
+  width:48px;height:1px;
+  background:var(--acid);
+}
+.signature span:last-child{
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  color:#777f91;
+  letter-spacing:3px;
+  direction:ltr;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+/* Visual art */
+.visual{
+  position:relative;
+  width:100%;
+  max-width:590px;
+  aspect-ratio:1;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  animation:artReveal 1.3s cubic-bezier(.2,.8,.2,1) both;
+}
+.visual:before{
+  content:"";
+  position:absolute;
+  width:85%;
+  height:85%;
+  border:1px solid #ffffff12;
+  border-radius:50%;
+}
+.visual:after{
+  content:"";
+  position:absolute;
+  width:68%;
+  height:68%;
+  border:1px dashed #ffffff20;
+  border-radius:50%;
+  animation:rotate 65s linear infinite;
+}
+.grid-pattern{
+  position:absolute;
+  inset:9%;
+  background-image:
+    linear-gradient(#ffffff09 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+  background-size:35px 35px;
+  mask-image:radial-gradient(circle,black 10%,transparent 72%);
+}
+.planet{
+  position:absolute;
+  width:57%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 27%,#a9b8ff 0%,#657af0 15%,#3346b5 44%,#1b2462 76%,#11172d 100%);
+  box-shadow:
+    inset -25px -25px 55px #080c26aa,
+    inset 15px 15px 35px #b4c1ff55,
+    0 0 100px #566dff25;
+  z-index:1;
+  animation:float 7s ease-in-out infinite;
+}
+.planet:before{
+  content:"";
+  position:absolute;
+  width:130%;
+  height:29%;
+  border:2px solid #d8f36a;
+  border-left-color:#d8f36a55;
+  border-right-color:#d8f36a55;
+  border-radius:50%;
+  top:35%;
+  left:-15%;
+  transform:rotate(-28deg);
+  box-shadow:0 0 20px #d8f36a20;
+}
+.planet:after{
+  content:"";
+  position:absolute;
+  width:28%;
+  height:28%;
+  background:var(--acid);
+  border-radius:50%;
+  top:17%;
+  right:17%;
+  filter:blur(1px);
+  box-shadow:0 0 45px #d8f36a99;
+}
+.orbit{
+  position:absolute;
+  width:92%;
+  height:34%;
+  border:1px solid #8294ff65;
+  border-radius:50%;
+  transform:rotate(-37deg);
+  z-index:2;
+}
+.orbit.two{
+  width:105%;
+  height:47%;
+  border-color:#ffffff20;
+  transform:rotate(46deg);
+}
+.orbit-dot{
+  position:absolute;
+  width:13px;height:13px;
+  border-radius:50%;
+  background:var(--acid);
+  top:21%;
+  left:19%;
+  z-index:3;
+  box-shadow:0 0 24px var(--acid);
+}
+.cross{
+  position:absolute;
+  font-size:28px;
+  color:var(--acid);
+  right:10%;
+  top:24%;
+  font-weight:300;
+}
+.spark{
+  position:absolute;
+  width:7px;height:7px;
+  background:var(--blue);
+  border-radius:50%;
+  bottom:19%;
+  right:15%;
+  box-shadow:0 0 20px var(--blue);
+}
+.art-label{
+  position:absolute;
+  z-index:4;
+  bottom:12%;
+  left:1%;
+  padding:14px 18px;
+  color:var(--night);
+  background:var(--acid);
+  font-size:11px;
+  font-weight:900;
+  box-shadow:6px 6px 0 #7188ff;
+  transform:rotate(-5deg);
+}
+.art-index{
+  position:absolute;
+  top:9%;
+  left:11%;
+  font-family:Arial,sans-serif;
+  direction:ltr;
+  font-size:10px;
+  color:#747c90;
+  letter-spacing:4px;
+}
+.art-caption{
+  position:absolute;
+  right:0;
+  bottom:0;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#666f83;
+  font-family:Arial,sans-serif;
+  direction:ltr;
+}
 
-    .container {
-      width: min(1100px, 92%);
-      margin: auto;
-    }
+/* Footer */
+footer{
+  height:66px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#777f91;
+  font-size:10px;
+}
+.footer-name{
+  color:var(--paper);
+  font-weight:800;
+  font-size:12px;
+}
+.footer-year{
+  font-family:Arial,sans-serif;
+  direction:ltr;
+  letter-spacing:2px;
+}
+.corner{
+  position:absolute;
+  width:35px;height:35px;
+  border-right:1px solid var(--acid);
+  border-bottom:1px solid var(--acid);
+  bottom:25px;
+  right:7%;
+  opacity:.7;
+}
 
-    /* Header */
+/* Motion */
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-15px) rotate(3deg)}
+}
+@keyframes rotate{to{transform:rotate(323deg)}}
+@keyframes reveal{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes artReveal{
+  from{opacity:0;transform:scale(.88) rotate(-5deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
 
-    header {
-      background: var(--white);
-      border-bottom: 1px solid #dce8e1;
-      box-shadow: 0 3px 15px #10251f08;
-    }
-
-    .nav {
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 23px;
-      font-weight: 900;
-      color: var(--dark);
-    }
-
-    .brand-icon {
-      width: 45px;
-      height: 45px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      color: white;
-      background: linear-gradient(145deg, #23845f, #0e4d39);
-      box-shadow: 0 5px 15px #176b5030;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 10px;
-      font-weight: normal;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .nav-link {
-      font-size: 13px;
-      color: var(--green);
-      background: var(--light);
-      padding: 10px 17px;
-      border-radius: 10px;
-    }
-
-    /* Main */
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 65px 0;
-    }
-
-    .hero {
-      width: 100%;
-      background: linear-gradient(135deg, #102b21, #176448);
-      color: white;
-      border-radius: 25px;
-      padding: 75px 35px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 15px 45px #10251f20;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: #ffffff08;
-      top: -130px;
-      right: -90px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      border-radius: 50%;
-      background: #ffffff08;
-      bottom: -130px;
-      left: -60px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .welcome {
-      display: inline-block;
-      background: #ffffff18;
-      border: 1px solid #ffffff30;
-      padding: 8px 17px;
-      border-radius: 30px;
-      font-size: 12px;
-      color: #d8f3e4;
-    }
-
-    h1 {
-      font-size: clamp(34px, 6vw, 55px);
-      margin: 25px 0 12px;
-      line-height: 1.5;
-    }
-
-    .hero p {
-      color: #d0e6da;
-      font-size: 14px;
-      line-height: 2.2;
-    }
-
-    .hero-line {
-      width: 65px;
-      height: 4px;
-      background: #75d6a4;
-      border-radius: 10px;
-      margin: 25px auto 0;
-    }
-
-    /* Footer */
-
-    footer {
-      background: var(--dark);
-      color: #d3e4da;
-      padding: 25px 0;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    footer p {
-      color: #a9c0b3;
-      font-size: 11px;
-    }
-
-    .footer-name {
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    /* Mobile */
-
-    @media (max-width: 600px) {
-      .nav {
-        min-height: 70px;
-      }
-
-      .brand {
-        font-size: 20px;
-      }
-
-      .hero {
-        padding: 60px 20px;
-        border-radius: 18px;
-      }
-
-      main {
-        padding: 35px 0;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+/* Responsive */
+@media(max-width:900px){
+  .shell{width:90%}
+  .hero{grid-template-columns:1fr 1fr;gap:0}
+  h1{font-size:clamp(65px,10vw,100px);letter-spacing:-5px}
+  .visual{width:100%}
+}
+@media(max-width:650px){
+  header{height:78px}
+  .brand-name{font-size:19px}
+  .logo{width:40px;height:40px}
+  .nav-right{font-size:10px}
+  main{padding:55px 0 70px;min-height:auto}
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:25px}
+  .copy{padding:0}
+  .overline{margin-bottom:25px}
+  h1{font-size:clamp(70px,17vw,105px);letter-spacing:-5px}
+  .intro{font-size:13px;margin-top:22px}
+  .signature{margin-top:30px}
+  .visual{width:min(100%,410px);margin:5px auto 0}
+  .art-label{font-size:10px}
+  .corner{display:none}
+  footer{height:60px}
+  .footer-inner{font-size:9px}
+}
+@media(max-width:370px){
+  h1{font-size:65px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container nav">
+<header>
+  <div class="shell nav">
+    <a href="#" class="brand" aria-label="افغان‌نما">
+      <span class="logo">
+        <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 3L47 15.5V34.5L25 47L3 34.5V15.5L25 3Z" stroke="#D8F36A" stroke-width="1.6"/>
+          <path d="M25 10L40 18.5V31.5L25 40L10 31.5V18.5L25 10Z" fill="#D8F36A"/>
+          <path d="M25 16V34M16 25H34" stroke="#10131D" stroke-width="2.5"/>
+        </svg>
+      </span>
+      <span class="brand-name">
+        افغان‌نما
+        <small>AFGHAN NAMA</small>
+      </span>
+    </a>
 
-      <a href="#" class="brand">
-        <span class="brand-icon">ا</span>
-        <span>
-          افغان‌نما
-          <small>Afghan Nama</small>
-        </span>
-      </a>
-
-      <a href="#" class="nav-link">صفحه اصلی</a>
-
+    <div class="nav-right">
+      <span class="live-dot"></span>
+      <span>صفحهٔ اصلی</span>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="container">
+<main>
+  <div class="shell hero">
 
-      <section class="hero">
-        <div class="hero-content">
+    <section class="copy">
+      <div class="overline">یک نگاه فراتر از معمول</div>
 
-          <span class="welcome">
-            خوش آمدید
-          </span>
+      <h1>
+        افغان
+        <span class="second">نما.</span>
+      </h1>
 
-          <h1>به افغان‌نما خوش آمدید</h1>
-
-          <p>
-            یک فضای ساده، زیبا و مدرن.
-          </p>
-
-          <div class="hero-line"></div>
-
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-content">
-
-      <span class="footer-name">افغان‌نما</span>
-
-      <p>
-        © ۲۰۲۶ افغان‌نما. تمام حقوق محفوظ است.
+      <p class="intro">
+        یک نام، یک هویت، یک نگاه تازه.
+        به دنیایی خوش آمدید که با یک نام آغاز می‌شود.
       </p>
 
+      <div class="signature">
+        <span class="signature-line"></span>
+        <span>BEYOND THE ORDINARY</span>
+      </div>
+    </section>
+
+    <div class="visual" aria-hidden="true">
+      <div class="grid-pattern"></div>
+      <div class="planet"></div>
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="orbit-dot"></div>
+      <div class="cross">✳</div>
+      <div class="spark"></div>
+      <div class="art-index">01 — AN</div>
+      <div class="art-label">نگاهی تازه به جهان</div>
+      <div class="art-caption">A NEW PERSPECTIVE</div>
     </div>
-  </footer>
+
+  </div>
+
+  <div class="corner"></div>
+</main>
+
+<footer>
+  <div class="shell footer-inner">
+    <span class="footer-name">افغان‌نما</span>
+    <span class="footer-year">© 2026 — AFGHAN NAMA</span>
+  </div>
+</footer>
 
 </body>
 </html>
