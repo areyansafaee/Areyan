@@ -1,519 +1,622 @@
-
+```html
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa-AF" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17263d">
-<title>AREYAN — Beyond Imagination</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101b">
+  <meta name="description" content="AREYAN — هنر، نور و تکنالوژی در یک تجربهٔ دیجیتال متفاوت.">
+  <title>AREYAN — Digital Experience</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style>
-:root {
-  --bg: #17263d;
-  --bg2: #203650;
-  --blue: #6bb6d3;
-  --cyan: #65d5d1;
-  --gold: #c8ad7d;
-  --white: #f3f7fa;
-  --muted: #b8c7d4;
-}
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a101b;
+      --surface: #101a29;
+      --white: #f5f7fb;
+      --muted: #aab5c6;
+      --teal: #83e9dc;
+      --violet: #b2a3ff;
+      --gold: #e8cc98;
+      --line: rgba(226, 235, 255, .12);
+      --font: "Vazirmatn", Tahoma, sans-serif;
+    }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
 
-html { scroll-behavior: smooth; }
+    html {
+      min-width: 320px;
+      min-height: 100%;
+      background: var(--bg);
+    }
 
-body {
-  min-height: 100vh;
-  overflow: hidden;
-  font-family: 'Vazirmatn', Tahoma, sans-serif;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 50% 48%, #314d68 0%, transparent 48%),
-    radial-gradient(ellipse at 12% 12%, #29445e 0%, transparent 38%),
-    linear-gradient(135deg, #17263d, #203650 55%, #172b40);
-}
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 75% 46%, rgba(46, 83, 107, .26), transparent 37rem),
+        radial-gradient(ellipse at 18% 92%, rgba(91, 66, 133, .18), transparent 31rem),
+        linear-gradient(145deg, #0a101b 0%, #0d1421 55%, #0a111d 100%);
+    }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .13;
-  background-image:
-    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-  background-size: 65px 65px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-}
+    body::before {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .19;
+      background-image:
+        linear-gradient(rgba(235, 242, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(235, 242, 255, .035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+    }
 
-.glow {
-  position: fixed;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-  opacity: .22;
-  animation: glowMove 9s ease-in-out infinite alternate;
-}
+    button, a {
+      font: inherit;
+    }
 
-.glow.one { background: #54c9d2; top: -190px; right: -100px; }
-.glow.two { background: #548ec5; bottom: -230px; left: -100px; animation-delay: -4s; }
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+    }
 
-header {
-  position: absolute;
-  top: 28px;
-  left: 6%;
-  right: 6%;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  animation: enter .9s ease both;
-}
+    .wrap {
+      width: min(1240px, calc(100% - 96px));
+      margin-inline: auto;
+    }
 
-.logo {
-  direction: ltr;
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 5px;
-}
+    .site-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      height: 86px;
+      flex: 0 0 auto;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
 
-.logo span { color: var(--cyan); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-.header-line {
-  width: 90px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-  opacity: .8;
-}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      text-decoration: none;
+    }
 
-.header-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #c2d0dc;
-  direction: ltr;
-}
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(178, 163, 255, .52);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.025));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(4, 7, 15, .2);
+      color: #c2b7ff;
+      font: 800 22px Arial, sans-serif;
+    }
 
-main {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  position: relative;
-  padding: 100px 20px 75px;
-}
+    .brand-name {
+      direction: ltr;
+      font: 800 19px/1 Arial, sans-serif;
+      letter-spacing: 2.5px;
+    }
 
-.scene {
-  width: min(100%, 1000px);
-  min-height: 590px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  perspective: 1100px;
-}
+    .brand-name > span {
+      color: var(--teal);
+    }
 
-.art {
-  position: absolute;
-  width: min(72vw, 570px);
-  aspect-ratio: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -52%);
-  animation: artEnter 1.5s cubic-bezier(.2,.8,.2,1) both;
-}
+    .brand-name small {
+      display: block;
+      margin-top: 7px;
+      color: #8290a6;
+      font: 9px/1 Arial, sans-serif;
+      letter-spacing: 2.2px;
+    }
 
-.orbit {
-  position: absolute;
-  inset: 9%;
-  border: 1px solid rgba(155,220,231,.23);
-  border-radius: 50%;
-  transform: rotateX(68deg) rotateZ(-18deg);
-  box-shadow: 0 0 35px rgba(89,197,211,.08);
-}
+    .nav-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #b7c0ce;
+      font-size: 11px;
+      font-weight: 400;
+    }
 
-.orbit::before, .orbit::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(200,173,125,.25);
-  inset: 12%;
-}
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(131,233,220,.09), 0 0 13px rgba(131,233,220,.7);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
 
-.orbit::after {
-  inset: 24%;
-  border-color: rgba(113,199,219,.2);
-}
+    main {
+      display: flex;
+      width: 100%;
+      flex: 1 0 auto;
+      align-items: center;
+      padding-block: 34px 42px;
+    }
 
-.platform {
-  position: absolute;
-  width: 70%;
-  height: 25%;
-  left: 15%;
-  bottom: 17%;
-  border-radius: 50%;
-  transform: rotateX(65deg);
-  background: linear-gradient(135deg, #4c7891, #203c56 55%, #162b43);
-  border: 1px solid rgba(164,225,233,.45);
-  box-shadow:
-    0 25px 55px rgba(0,0,0,.35),
-    inset 0 3px 15px rgba(255,255,255,.2),
-    0 0 40px rgba(91,196,210,.22);
-  animation: platformFloat 6s ease-in-out infinite;
-}
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: clamp(18px, 4vw, 64px);
+    }
 
-.platform::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border: 1px solid rgba(205,180,130,.55);
-  border-radius: 50%;
-}
+    .copy {
+      position: relative;
+      z-index: 1;
+      padding-block: 14px;
+      animation: rise-in .85s .08s both;
+    }
 
-.core {
-  position: absolute;
-  width: 36%;
-  height: 47%;
-  left: 32%;
-  top: 22%;
-  border-radius: 48% 48% 35% 35%;
-  transform: rotate(-18deg) skewY(5deg);
-  background: linear-gradient(125deg,
-    rgba(210,244,247,.8),
-    rgba(89,172,197,.55) 30%,
-    rgba(39,83,117,.8) 68%,
-    rgba(174,219,222,.65));
-  border: 1px solid rgba(220,249,250,.7);
-  box-shadow:
-    inset 9px 5px 22px rgba(255,255,255,.32),
-    inset -12px -10px 25px rgba(7,27,48,.35),
-    0 0 55px rgba(83,196,211,.24);
-  backdrop-filter: blur(8px);
-  animation: coreFloat 5s ease-in-out infinite;
-}
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .35px;
+    }
 
-.core::before {
-  content: "";
-  position: absolute;
-  width: 65%;
-  height: 80%;
-  top: 8%;
-  left: 12%;
-  border-left: 2px solid rgba(255,255,255,.65);
-  border-radius: 50%;
-  transform: rotate(15deg);
-  filter: blur(1px);
-}
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), rgba(131,233,220,.16));
+      content: "";
+    }
 
-.core::after {
-  content: "";
-  position: absolute;
-  width: 35%;
-  height: 70%;
-  right: 10%;
-  top: 12%;
-  background: linear-gradient(180deg, rgba(255,255,255,.32), transparent);
-  border-radius: 50%;
-  filter: blur(8px);
-}
+    h1 {
+      direction: ltr;
+      text-align: right;
+      font: 800 clamp(58px, 7.7vw, 98px)/.98 Arial, sans-serif;
+      letter-spacing: -.075em;
+    }
 
-.tile {
-  position: absolute;
-  width: 20%;
-  height: 20%;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(225,247,249,.58), rgba(71,139,169,.24));
-  border: 1px solid rgba(216,245,246,.6);
-  box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 0 20px rgba(255,255,255,.15);
-  backdrop-filter: blur(10px);
-}
+    h1 span {
+      display: block;
+    }
 
-.tile.a { top: 15%; left: 13%; transform: rotate(-18deg); animation: tileA 7s ease-in-out infinite; }
-.tile.b { top: 19%; right: 12%; width: 15%; height: 15%; transform: rotate(22deg); animation: tileB 6s ease-in-out infinite; }
-.tile.c { bottom: 33%; left: 8%; width: 12%; height: 12%; transform: rotate(30deg); animation: tileA 8s ease-in-out infinite reverse; }
-.tile.d { bottom: 31%; right: 9%; width: 13%; height: 13%; transform: rotate(-25deg); animation: tileB 8s ease-in-out infinite; }
+    h1 .second {
+      margin-top: 10px;
+      padding-bottom: .08em;
+      background: linear-gradient(105deg, #f5eddd 2%, #c0b1ff 47%, #83e9dc 95%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
 
-.ring {
-  position: absolute;
-  width: 83%;
-  height: 30%;
-  left: 8.5%;
-  top: 38%;
-  border: 3px solid transparent;
-  border-top-color: rgba(102,220,222,.8);
-  border-bottom-color: rgba(197,171,124,.7);
-  border-radius: 50%;
-  transform: rotate(-24deg) rotateX(65deg);
-  filter: drop-shadow(0 0 9px rgba(91,211,219,.65));
-  animation: ringSpin 12s linear infinite;
-}
+    .description {
+      max-width: 390px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 2.35;
+    }
 
-.ring.two {
-  width: 95%;
-  height: 39%;
-  left: 2.5%;
-  top: 32%;
-  border-width: 1px;
-  border-top-color: rgba(198,224,232,.65);
-  border-bottom-color: rgba(91,180,204,.5);
-  transform: rotate(27deg) rotateX(65deg);
-  animation-direction: reverse;
-  animation-duration: 18s;
-}
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 35px;
+      color: #b1bdd0;
+      direction: ltr;
+      font: 10px/1.5 Arial, sans-serif;
+      letter-spacing: 2.8px;
+    }
 
-.orb {
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, white, #8be2e3 35%, #317c9e 75%);
-  box-shadow: 0 0 22px rgba(101,221,223,.8);
-}
+    .signature::before {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), var(--violet));
+      content: "";
+    }
 
-.orb.one { top: 22%; right: 25%; animation: orbFloat 5s infinite; }
-.orb.two { bottom: 28%; left: 24%; width: 11px; height: 11px; animation: orbFloat 6s infinite reverse; }
-.orb.three { top: 39%; left: 13%; width: 8px; height: 8px; animation: orbFloat 4s infinite; }
+    .art {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 1.14;
+      margin-inline: auto;
+      animation: rise-in 1s .18s both;
+    }
 
-.brand {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  margin-top: 30px;
-  animation: brandEnter 1.3s .3s ease both;
-}
+    .art svg {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
-.brand small {
-  display: block;
-  color: var(--cyan);
-  font-size: 11px;
-  letter-spacing: 6px;
-  direction: ltr;
-  margin-bottom: 15px;
-}
+    .art-glow {
+      position: absolute;
+      z-index: 0;
+      top: 18%;
+      left: 14%;
+      width: 72%;
+      height: 67%;
+      border-radius: 50%;
+      background: conic-gradient(from 35deg, rgba(131,233,220,.10), rgba(178,163,255,.24), rgba(232,204,152,.12), rgba(131,233,220,.10));
+      filter: blur(58px);
+      animation: glow-breathe 8s ease-in-out infinite;
+    }
 
-.brand h1 {
-  direction: ltr;
-  font-size: clamp(54px, 10vw, 104px);
-  font-weight: 900;
-  letter-spacing: 12px;
-  line-height: 1.1;
-  color: #f4f8fb;
-  text-shadow: 0 8px 35px rgba(0,0,0,.25);
-}
+    .art-number {
+      position: absolute;
+      z-index: 2;
+      top: 5%;
+      left: 3%;
+      color: rgba(190, 201, 219, .68);
+      direction: ltr;
+      font: 9px Arial, sans-serif;
+      letter-spacing: 2.7px;
+    }
 
-.brand h1 span { color: var(--cyan); }
+    .art-caption {
+      position: absolute;
+      z-index: 2;
+      right: 1.5%;
+      bottom: 5.5%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border: 1px solid rgba(235,241,255,.17);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      box-shadow: 0 14px 40px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.1);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      color: #e6e9f2;
+      font-size: 10px;
+    }
 
-.brand .line {
-  width: 105px;
-  height: 2px;
-  margin: 22px auto 17px;
-  background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
-  box-shadow: 0 0 15px rgba(101,213,209,.5);
-}
+    .art-caption span {
+      color: var(--teal);
+      font-size: 14px;
+    }
 
-.brand p {
-  color: #d0dce5;
-  font-size: clamp(13px, 2vw, 17px);
-  font-weight: 400;
-  letter-spacing: 1px;
-}
+    .ribbon {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 900;
+      animation: flow 18s linear infinite;
+    }
 
-.bottom-note {
-  position: absolute;
-  bottom: 32px;
-  left: 6%;
-  right: 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #aabcca;
-  font-size: 10px;
-  letter-spacing: 2px;
-  direction: ltr;
-  animation: enter 1.3s .7s ease both;
-}
+    .glass-shape {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: float 7s ease-in-out infinite;
+    }
 
-.bottom-note .credit {
-  color: #d6c39f;
-  letter-spacing: 2px;
-}
+    .glass-shape.fast {
+      animation-duration: 5.7s;
+    }
 
-.bottom-note .dash {
-  width: 65px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--cyan), transparent);
-}
+    .glass-shape.slow {
+      animation-duration: 9s;
+    }
 
-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
+    .platform {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: platform-float 8s ease-in-out infinite;
+    }
 
-@keyframes enter {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 58px;
+      flex: 0 0 auto;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
 
-@keyframes artEnter {
-  from { opacity: 0; transform: translate(-50%, -45%) scale(.8) rotate(-8deg); }
-  to { opacity: 1; transform: translate(-50%, -52%) scale(1) rotate(0); }
-}
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #8692a6;
+      direction: ltr;
+      font: 9px Arial, sans-serif;
+      letter-spacing: 1.7px;
+    }
 
-@keyframes brandEnter {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .footer strong {
+      color: #e5e8f0;
+      font-size: 10px;
+      letter-spacing: 2.6px;
+    }
 
-@keyframes coreFloat {
-  0%,100% { transform: translateY(0) rotate(-18deg) skewY(5deg); }
-  50% { transform: translateY(-17px) rotate(-13deg) skewY(5deg); }
-}
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-@keyframes platformFloat {
-  0%,100% { transform: rotateX(65deg) translateY(0); }
-  50% { transform: rotateX(65deg) translateY(8px); }
-}
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
 
-@keyframes tileA {
-  0%,100% { translate: 0 0; }
-  50% { translate: 0 -17px; }
-}
+    @keyframes platform-float {
+      0%, 100% { transform: rotate(-.6deg) translateY(0); }
+      50% { transform: rotate(.6deg) translateY(-7px); }
+    }
 
-@keyframes tileB {
-  0%,100% { translate: 0 0; }
-  50% { translate: 0 14px; }
-}
+    @keyframes glow-breathe {
+      0%, 100% { opacity: .62; scale: .96; }
+      50% { opacity: 1; scale: 1.05; }
+    }
 
-@keyframes ringSpin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
+    @keyframes pulse {
+      0%, 100% { opacity: .72; }
+      50% { opacity: 1; }
+    }
 
-@keyframes orbFloat {
-  0%,100% { translate: 0 0; }
-  50% { translate: 8px -15px; }
-}
+    @keyframes flow {
+      to { stroke-dashoffset: -1800; }
+    }
 
-@keyframes glowMove {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(35px,25px) scale(1.2); }
-}
+    @media (min-width: 1500px) {
+      .wrap { width: min(1320px, calc(100% - 112px)); }
+    }
 
-@media(max-width:650px) {
-  header { top: 20px; }
-  .header-label { font-size: 8px; letter-spacing: 1px; }
-  .header-line { width: 35px; }
-  .logo { font-size: 19px; }
-  .scene { min-height: 520px; }
-  .art { width: min(100vw, 470px); }
-  .brand { margin-top: 15px; }
-  .brand h1 { letter-spacing: 7px; }
-  .brand small { letter-spacing: 4px; }
-  .bottom-note { bottom: 22px; font-size: 8px; }
-  .bottom-note .dash { width: 25px; }
-}
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 64px, 760px); }
+      .hero {
+        grid-template-columns: minmax(270px, .85fr) minmax(0, 1.15fr);
+        gap: 22px;
+      }
+      h1 { font-size: clamp(54px, 8vw, 76px); }
+      .description { font-size: 13px; }
+      .art-number { font-size: 8px; letter-spacing: 1.9px; }
+    }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 44px); }
+      .site-header { height: 72px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+      .brand-name { font-size: 17px; }
+      .brand-name small { font-size: 8px; }
+      .nav-note { gap: 8px; font-size: 9px; }
+      main { padding-block: 34px 24px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .copy { padding-top: 4px; }
+      .eyebrow { margin-bottom: 19px; }
+      h1 { font-size: clamp(60px, 14.8vw, 88px); }
+      h1 .second { margin-top: 6px; }
+      .description {
+        max-width: 440px;
+        margin-top: 17px;
+        font-size: 13px;
+        line-height: 2.15;
+      }
+      .signature { margin-top: 22px; font-size: 9px; }
+      .art {
+        width: min(116%, 620px);
+        max-width: none;
+        margin: -2px -8% -8px;
+      }
+      .art-caption { right: 5%; bottom: 7%; padding: 9px 12px; font-size: 9px; }
+      .art-number { top: 7%; left: 6%; }
+      .site-footer { min-height: 52px; }
+      .footer { font-size: 8px; letter-spacing: 1.1px; }
+      .footer strong { font-size: 9px; letter-spacing: 1.8px; }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav-note { font-size: 8px; }
+      .art { width: 120%; margin-inline: -10%; }
+      .footer { gap: 10px; font-size: 7px; }
+      .footer strong { font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="glow one"></div>
-<div class="glow two"></div>
-<canvas id="particles"></canvas>
+  <div class="page">
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="#" aria-label="AREYAN">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">AREYAN<span>.</span><small>DIGITAL EXPERIENCE</small></span>
+        </a>
+        <div class="nav-note"><span class="live-dot" aria-hidden="true"></span>دنیای خلاقیت</div>
+      </div>
+    </header>
 
-<header>
-  <div class="logo">AREYAN<span>.</span></div>
-  <div class="header-line"></div>
-  <div class="header-label">DIGITAL EXPERIENCE</div>
-</header>
+    <main>
+      <div class="wrap hero">
+        <section class="copy" aria-labelledby="hero-title">
+          <div class="eyebrow">فراتر از تصور معمول</div>
+          <h1 id="hero-title"><span>AREYAN</span><span class="second">BEYOND.</span></h1>
+          <p class="description">یک نگاه تازه به دنیای دیجیتال؛ جایی که هنر، نور و تکنالوژی در یک تجربهٔ متفاوت به هم می‌رسند.</p>
+          <div class="signature">CREATE THE UNEXPECTED</div>
+        </section>
 
-<main>
-  <section class="scene">
-    <div class="art">
-      <div class="orbit"></div>
-      <div class="platform"></div>
-      <div class="ring"></div>
-      <div class="ring two"></div>
-      <div class="core"></div>
-      <div class="tile a"></div>
-      <div class="tile b"></div>
-      <div class="tile c"></div>
-      <div class="tile d"></div>
-      <div class="orb one"></div>
-      <div class="orb two"></div>
-      <div class="orb three"></div>
-    </div>
+        <div class="art">
+          <div class="art-glow" aria-hidden="true"></div>
+          <div class="art-number" aria-hidden="true">AREYAN / DIGITAL ART — 001</div>
 
-    <div class="brand">
-      <small>BEYOND THE ORDINARY</small>
-      <h1>AREYAN<span>.</span></h1>
-      <div class="line"></div>
-      <p>فراتر از تصور معمول</p>
-    </div>
-  </section>
-</main>
+          <svg viewBox="0 0 760 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="art-title art-desc">
+            <title id="art-title">هنر دیجیتال سه‌بعدی شیشه‌ای</title>
+            <desc id="art-desc">سکوی شیشه‌ای چندلایه با نورهای فیروزه‌ای، بنفش و طلایی و گوی‌های شناور.</desc>
+            <defs>
+              <linearGradient id="glassA" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#fff" stop-opacity=".58"/>
+                <stop offset=".35" stop-color="#8debe2" stop-opacity=".2"/>
+                <stop offset=".7" stop-color="#a99aff" stop-opacity=".14"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".035"/>
+              </linearGradient>
+              <linearGradient id="glassB" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#d5c5ff" stop-opacity=".52"/>
+                <stop offset=".5" stop-color="#a99aff" stop-opacity=".15"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".035"/>
+              </linearGradient>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#fff0c8" stop-opacity=".78"/>
+                <stop offset=".5" stop-color="#eacb91" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#eacb91" stop-opacity=".035"/>
+              </linearGradient>
+              <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#fff" stop-opacity=".9"/>
+                <stop offset=".5" stop-color="#79eee0" stop-opacity=".62"/>
+                <stop offset="1" stop-color="#a99aff" stop-opacity=".55"/>
+              </linearGradient>
+              <radialGradient id="orb" cx="30%" cy="25%">
+                <stop stop-color="#fff"/>
+                <stop offset=".13" stop-color="#b8fff5"/>
+                <stop offset=".4" stop-color="#55b9ba"/>
+                <stop offset=".75" stop-color="#254e70"/>
+                <stop offset="1" stop-color="#10162d"/>
+              </radialGradient>
+              <filter id="shadow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="16"/>
+              </filter>
+              <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3"/>
+              </filter>
+            </defs>
 
-<footer class="bottom-note">
-  <span>CREATE THE UNEXPECTED</span>
-  <span class="dash"></span>
-  <span class="credit">CREATED BY AREYAN SAFAEE</span>
-</footer>
+            <ellipse cx="375" cy="350" rx="250" ry="170" fill="#6878ff" opacity=".075" filter="url(#shadow)"/>
 
-<script>
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-let particles = [];
+            <path class="ribbon" d="M-40 230 C100 80 180 150 250 300 S440 500 590 330 S720 150 810 230" stroke="#70e8dd" stroke-width="3" opacity=".58" filter="url(#glow)"/>
+            <path class="ribbon" d="M-30 400 C110 540 200 480 290 350 S470 100 600 220 S720 480 810 400" stroke="#ad91ff" stroke-width="4" opacity=".54" filter="url(#glow)"/>
+            <path class="ribbon" d="M40 560 C160 430 220 570 360 530 S560 390 720 540" stroke="#eacb91" stroke-width="2.5" opacity=".56"/>
 
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-  canvas.style.width = innerWidth + "px";
-  canvas.style.height = innerHeight + "px";
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            <path d="M-20 170 C80 60 145 100 170 210 C200 350 105 405 40 350 C-5 310 35 260 75 280 C120 300 110 360 65 390"
+              fill="none" stroke="url(#glassA)" stroke-width="45" opacity=".22" filter="url(#soft)"/>
+            <path d="M-20 170 C80 60 145 100 170 210 C200 350 105 405 40 350 C-5 310 35 260 75 280 C120 300 110 360 65 390"
+              fill="none" stroke="#a9fff4" stroke-width="1.5" opacity=".52"/>
+            <path d="M600 -20 C530 100 560 160 680 200 C790 240 800 330 700 370"
+              fill="none" stroke="#d6a8ff" stroke-width="38" opacity=".14" filter="url(#soft)"/>
+            <path d="M600 -20 C530 100 560 160 680 200 C790 240 800 330 700 370"
+              fill="none" stroke="#e5caff" stroke-width="1.5" opacity=".48"/>
 
-  particles = Array.from({length: 55}, () => ({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight,
-    r: Math.random() * 1.7 + .4,
-    speed: Math.random() * .35 + .08,
-    alpha: Math.random() * .5 + .15
-  }));
-}
+            <g class="glass-shape slow">
+              <path d="M500 145 L585 105 L660 145 L575 190 Z" fill="url(#gold)" stroke="#fff0cf" stroke-opacity=".68"/>
+              <path d="M500 145 L575 190 L575 210 L500 165 Z" fill="#eacb91" fill-opacity=".1" stroke="#fff0cf" stroke-opacity=".25"/>
+              <path d="M575 190 L660 145 L660 165 L575 210 Z" fill="#eacb91" fill-opacity=".17" stroke="#fff0cf" stroke-opacity=".34"/>
+            </g>
+            <g class="glass-shape fast">
+              <path d="M115 280 L205 230 L285 275 L195 325 Z" fill="url(#glassA)" stroke="#b8fff5" stroke-opacity=".7"/>
+              <path d="M115 280 L195 325 L195 343 L115 298 Z" fill="#68d8d0" fill-opacity=".13" stroke="#b8fff5" stroke-opacity=".3"/>
+              <path d="M195 325 L285 275 L285 294 L195 343 Z" fill="#7c9eff" fill-opacity=".13" stroke="#b8fff5" stroke-opacity=".34"/>
+            </g>
+            <g class="glass-shape slow">
+              <path d="M540 405 L605 370 L670 405 L605 442 Z" fill="url(#glassB)" stroke="#d7c9ff" stroke-opacity=".72"/>
+              <path d="M540 405 L605 442 L605 460 L540 423 Z" fill="#a99aff" fill-opacity=".12"/>
+              <path d="M605 442 L670 405 L670 423 L605 460 Z" fill="#a99aff" fill-opacity=".17"/>
+            </g>
 
-function draw() {
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
+            <ellipse cx="385" cy="390" rx="245" ry="115" fill="#020611" opacity=".72" filter="url(#shadow)"/>
 
-  particles.forEach(p => {
-    p.y -= p.speed;
-    if (p.y < -5) {
-      p.y = innerHeight + 5;
-      p.x = Math.random() * innerWidth;
-    }
+            <g class="platform">
+              <path d="M135 345 L370 220 L630 355 L390 495 Z" fill="#111c36" fill-opacity=".68" stroke="#d7d9ff" stroke-opacity=".58" stroke-width="2"/>
+              <path d="M135 345 L390 495 L390 526 L135 376 Z" fill="#6a8dba" fill-opacity=".14" stroke="#8fece6" stroke-opacity=".4"/>
+              <path d="M390 495 L630 355 L630 385 L390 526 Z" fill="#a78bfa" fill-opacity=".15" stroke="#b9aaff" stroke-opacity=".48"/>
+              <path d="M155 345 L370 235 L610 358 L390 480 Z" fill="url(#glassA)" stroke="url(#edge)" stroke-width="2"/>
+              <path d="M180 347 L371 250 L580 359 L390 465 Z" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".3"/>
+              <path d="M235 350 L370 280 L520 358 L390 430 Z" fill="#8cebe5" fill-opacity=".07" stroke="#9df4ee" stroke-opacity=".34"/>
+              <path d="M290 350 L370 310 L460 357 L390 399 Z" fill="#b9a7ff" fill-opacity=".11" stroke="#c9bdff" stroke-opacity=".5"/>
+              <path d="M335 350 L370 331 L415 355 L390 372 Z" fill="#e9c8ff" fill-opacity=".26" stroke="#fff" stroke-opacity=".7"/>
+              <path d="M155 345 L370 235 L610 358" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+            </g>
 
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(150,225,231,${p.alpha})`;
-    ctx.fill();
-  });
+            <g class="glass-shape">
+              <rect x="390" y="350" width="74" height="19" rx="9" fill="#e8b8f7" fill-opacity=".55" transform="rotate(28 390 350)" filter="url(#glow)"/>
+              <rect x="390" y="350" width="74" height="19" rx="9" fill="#e8b8f7" fill-opacity=".58" transform="rotate(28 390 350)"/>
+            </g>
 
-  requestAnimationFrame(draw);
-}
+            <circle cx="285" cy="342" r="8" fill="#f0d5a2" opacity=".84" filter="url(#glow)"/>
+            <circle cx="285" cy="342" r="3" fill="#fff5d9"/>
+            <circle cx="490" cy="385" r="5" fill="#8af3e8" filter="url(#glow)"/>
 
-resize();
-draw();
-window.addEventListener("resize", resize);
-</script>
+            <g class="glass-shape fast">
+              <circle cx="220" cy="170" r="35" fill="url(#orb)" stroke="#b7fff5" stroke-opacity=".62"/>
+              <ellipse cx="207" cy="156" rx="10" ry="5" fill="#fff" opacity=".52" filter="url(#soft)"/>
+            </g>
+            <g class="glass-shape slow">
+              <circle cx="620" cy="270" r="23" fill="url(#orb)" stroke="#e5d4ff" stroke-opacity=".62"/>
+            </g>
+
+            <path d="M65 470 C200 390 250 535 390 530 S590 445 730 500" fill="none" stroke="#eacb91" stroke-width="2" opacity=".6" filter="url(#glow)"/>
+            <path d="M80 490 C200 410 260 550 400 540" fill="none" stroke="#fff0cf" stroke-width="1" opacity=".44"/>
+
+            <g fill="#fff">
+              <circle cx="340" cy="180" r="2" opacity=".72"/>
+              <circle cx="465" cy="135" r="2.5" opacity=".72"/>
+              <circle cx="100" cy="420" r="2" opacity=".62"/>
+              <circle cx="690" cy="330" r="2" opacity=".78"/>
+              <circle cx="525" cy="510" r="1.8" opacity=".64"/>
+              <circle cx="300" cy="520" r="2" opacity=".7"/>
+            </g>
+          </svg>
+
+          <div class="art-caption"><span aria-hidden="true">✦</span> هنر، نور و تکنالوژی</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer">
+        <strong>AREYAN.</strong>
+        <span>© 2026 — ALL RIGHTS RESERVED</span>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
+```
