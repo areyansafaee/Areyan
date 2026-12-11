@@ -1,92 +1,362 @@
+
 <!DOCTYPE html>
 <html lang="fa-AF" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10251f">
-<meta name="description" content="معلومات بازار، فرصت‌های کاری و بورسیه‌های افغانستان">
-<title>افغان‌نما | بازار، کار و بورسیه</title>
+<meta name="description" content="افغان‌نما؛ معلومات بازار، اسعار، طلا، فرصت‌های کاری و بورسیه‌های افغانستان">
+<title>افغان‌نما | معلومات بازار و فرصت‌ها</title>
+
 <style>
-:root{--bg:#f3f7f4;--white:#fff;--ink:#172b24;--muted:#65756d;--green:#176b50;--dark:#10251f;--mint:#dff3e9;--line:#dce8e1}
+:root{
+ --bg:#f3f7f4;
+ --white:#fff;
+ --ink:#172b24;
+ --muted:#65756d;
+ --green:#176b50;
+ --dark:#10251f;
+ --mint:#dff3e9;
+ --line:#dce8e1;
+ --gold:#b88b36;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+html{scroll-behavior:smooth}
+body{
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+ line-height:1.9;
+}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 .container{width:min(1120px,92%);margin:auto}
-.topbar{background:#0c211a;color:#d9eee4;padding:8px 0;font-size:12px}
-.topbar .container,.nav,.section-head,.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px}
-header{position:sticky;top:0;z-index:10;background:#ffffffef;border-bottom:1px solid var(--line)}
+
+.topbar{
+ background:#0c211a;
+ color:#d9eee4;
+ padding:8px 0;
+ font-size:12px;
+}
+.topbar .container,.nav,.section-head,.footer-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#ffffffef;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(10px);
+}
 .nav{min-height:75px}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900}
-.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#23845f,#0e4d39);display:grid;place-items:center;color:white}
-.brand small{display:block;font-size:10px;color:var(--muted);font-weight:400}
-.nav-links{display:flex;gap:24px;font-size:13px}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:23px;
+ font-weight:900;
+}
+.brand-mark{
+ width:42px;
+ height:42px;
+ border-radius:13px;
+ background:linear-gradient(145deg,#23845f,#0e4d39);
+ display:grid;
+ place-items:center;
+ color:white;
+}
+.brand small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ font-weight:400;
+}
+.nav-links{
+ display:flex;
+ gap:22px;
+ font-size:13px;
+}
 .nav-links a:hover{color:var(--green)}
-.menu-btn{display:none;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:10px}
-.hero{padding:65px 0;background:linear-gradient(135deg,#102b21,#176448);color:white}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
-.eyebrow{background:#ffffff20;padding:7px 14px;border-radius:30px;font-size:12px}
-h1{font-size:clamp(34px,5vw,55px);line-height:1.5;margin:18px 0}
-.hero p{color:#d2e6db;font-size:14px;line-height:2.2}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-block;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:bold}
+.menu-btn{
+ display:none;
+ padding:8px 12px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:10px;
+ cursor:pointer;
+}
+
+.hero{
+ padding:65px 0;
+ background:linear-gradient(135deg,#102b21,#176448);
+ color:white;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:35px;
+ align-items:center;
+}
+.eyebrow{
+ background:#ffffff20;
+ padding:7px 14px;
+ border-radius:30px;
+ font-size:12px;
+}
+h1{
+ font-size:clamp(34px,5vw,55px);
+ line-height:1.5;
+ margin:18px 0;
+}
+.hero p{
+ color:#d2e6db;
+ font-size:14px;
+ line-height:2.2;
+}
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:24px;
+}
+.btn{
+ display:inline-block;
+ padding:12px 20px;
+ border-radius:11px;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
 .btn-light{background:white;color:#14543d}
-.btn-glass{background:#ffffff20;border:1px solid #ffffff55;color:white}
-.hero-card{background:#ffffff15;border:1px solid #ffffff30;border-radius:20px;padding:24px}
+.btn-glass{
+ background:#ffffff20;
+ border:1px solid #ffffff55;
+ color:white;
+}
+.hero-card{
+ background:#ffffff15;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ padding:24px;
+}
 .hero-card h3{margin-bottom:12px}
-.hero-stat{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ffffff30;font-size:13px}
-.notice{margin-top:18px;padding:13px;background:#fff9e9;color:#725b2d;border-radius:12px;font-size:12px;line-height:2}
+.hero-stat{
+ display:flex;
+ justify-content:space-between;
+ padding:11px 0;
+ border-bottom:1px solid #ffffff30;
+ font-size:13px;
+}
+.notice{
+ margin-top:18px;
+ padding:13px;
+ background:#fff9e9;
+ color:#725b2d;
+ border-radius:12px;
+ font-size:12px;
+ line-height:2;
+}
+
 .section{padding:60px 0}
 .section-head{margin-bottom:24px}
-.kicker{color:var(--green);font-size:12px;font-weight:bold}
-h2{font-size:30px;margin-top:5px}
-.section-desc{max-width:440px;color:var(--muted);font-size:13px}
-.tabs,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
-.tab{background:white;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:13px;cursor:pointer}
-.tab.active{background:var(--green);color:white;border-color:var(--green)}
-.field{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:180px;outline:none}
+.kicker{
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+}
+h2{font-size:29px;margin-top:5px}
+.section-desc{
+ max-width:460px;
+ color:var(--muted);
+ font-size:13px;
+}
+.tabs,.toolbar{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.tab{
+ background:white;
+ border:1px solid var(--line);
+ padding:10px 16px;
+ border-radius:10px;
+ font-size:13px;
+ cursor:pointer;
+}
+.tab.active{
+ background:var(--green);
+ color:white;
+ border-color:var(--green);
+}
+.field{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:11px 13px;
+ min-width:180px;
+ outline:none;
+}
+.field:focus{border-color:var(--green)}
 .field.search{flex:1}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
-.card-top,.card-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.tag{font-size:10px;background:var(--mint);color:#0d4d3a;padding:5px 9px;border-radius:30px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:20px;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #173c2910;
+}
+.card-top,.card-foot{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ align-items:center;
+}
+.tag{
+ font-size:10px;
+ background:var(--mint);
+ color:#0d4d3a;
+ padding:5px 9px;
+ border-radius:30px;
+}
 .date{font-size:10px;color:var(--muted)}
 .card h3{font-size:17px;margin:12px 0 6px}
-.card p{font-size:12px;color:var(--muted);line-height:2}
-.price{font-size:23px;color:var(--green);font-weight:bold;margin:9px 0}
-.card-foot{border-top:1px solid var(--line);margin-top:14px;padding-top:11px;font-size:10px;color:var(--muted)}
-.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #b8cec1;border-radius:16px;padding:35px;color:var(--muted)}
-.empty strong{display:block;color:var(--ink);font-size:16px}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.how{background:white;border:1px solid var(--line);padding:22px;border-radius:15px}
-.how b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--mint);color:var(--green);margin-bottom:12px}
-.how h3{font-size:15px}.how p{font-size:12px;color:var(--muted)}
-.submit-box{background:#e5f4eb;border:1px solid #cce5d6;border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.card p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:2;
+}
+.price{
+ font-size:23px;
+ color:var(--green);
+ font-weight:bold;
+ margin:9px 0;
+}
+.price small{font-size:12px}
+.card-foot{
+ border-top:1px solid var(--line);
+ margin-top:14px;
+ padding-top:11px;
+ font-size:10px;
+ color:var(--muted);
+}
+.card-foot a{color:var(--green)}
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ background:white;
+ border:1px dashed #b8cec1;
+ border-radius:16px;
+ padding:35px;
+ color:var(--muted);
+}
+.empty strong{
+ display:block;
+ color:var(--ink);
+ font-size:16px;
+ margin-bottom:5px;
+}
+.how-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.how{
+ background:white;
+ border:1px solid var(--line);
+ padding:22px;
+ border-radius:15px;
+}
+.how b{
+ display:grid;
+ place-items:center;
+ width:34px;
+ height:34px;
+ border-radius:10px;
+ background:var(--mint);
+ color:var(--green);
+ margin-bottom:12px;
+}
+.how h3{font-size:15px}
+.how p{font-size:12px;color:var(--muted)}
+.submit-box{
+ background:#e5f4eb;
+ border:1px solid #cce5d6;
+ border-radius:20px;
+ padding:28px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
 .submit-box p{font-size:13px;color:var(--muted)}
 .submit-box .btn{background:var(--green);color:white}
-footer{background:var(--dark);color:#d3e4da;padding:30px 0;margin-top:25px}
-footer p{font-size:11px;color:#a9c0b3;margin-top:15px}
-.footer-links{display:flex;gap:18px;font-size:12px}
+footer{
+ background:var(--dark);
+ color:#d3e4da;
+ padding:30px 0;
+ margin-top:25px;
+}
+footer p{
+ font-size:11px;
+ color:#a9c0b3;
+ margin-top:15px;
+}
+.footer-links{
+ display:flex;
+ gap:18px;
+ font-size:12px;
+}
+.footer-links a:hover{color:#8ce0b7}
+
 @media(max-width:800px){
-.hero-grid{grid-template-columns:1fr}
-.cards{grid-template-columns:repeat(2,1fr)}
-.menu-btn{display:block}
-.nav-links{display:none;position:absolute;top:75px;right:4%;left:4%;background:white;border:1px solid var(--line);border-radius:12px;padding:15px;flex-direction:column;gap:12px}
-.nav-links.show{display:flex}
+ .hero-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:75px;
+  right:4%;
+  left:4%;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  flex-direction:column;
+  gap:12px;
+ }
+ .nav-links.show{display:flex}
 }
 @media(max-width:560px){
-.cards,.how-grid{grid-template-columns:1fr}
-.section-head{display:block}
-.section-desc{margin-top:8px}
-.submit-box{display:block}
-.submit-box .btn{margin-top:15px}
-.toolbar{display:grid}
-.field{width:100%}
-.hero{padding:45px 0}
-.section{padding:45px 0}
+ .cards,.how-grid{grid-template-columns:1fr}
+ .section-head{display:block}
+ .section-desc{margin-top:8px}
+ .submit-box{display:block}
+ .submit-box .btn{margin-top:15px}
+ .toolbar{display:grid}
+ .field{width:100%}
+ .hero{padding:45px 0}
+ .section{padding:45px 0}
+ .footer-row{align-items:flex-start;flex-direction:column}
+ .footer-links{flex-wrap:wrap}
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar">
@@ -102,7 +372,9 @@ footer p{font-size:11px;color:#a9c0b3;margin-top:15px}
    <span class="brand-mark">ا</span>
    <span>افغان‌نما<small>بازار • کار • بورسیه</small></span>
   </a>
+
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
   <nav class="nav-links" id="navLinks">
    <a href="#home" onclick="closeMenu()">صفحه اصلی</a>
    <a href="#market" onclick="closeMenu()">قیمت بازار</a>
@@ -113,34 +385,58 @@ footer p{font-size:11px;color:#a9c0b3;margin-top:15px}
 </header>
 
 <main id="home">
+
 <section class="hero">
  <div class="container hero-grid">
+
   <div>
    <span class="eyebrow">● معلومات محلی و قابل بررسی</span>
-   <h1>از بازار تا فرصت؛<br>معلومات تازه افغانستان</h1>
-   <p>در افغان‌نما معلومات مربوط به نرخ‌های بازار، فرصت‌های کاری و بورسیه‌های تحصیلی را در یک‌جا پیدا کن. هدف ما نشر معلومات روشن، دارای منبع و تاریخ به‌روزرسانی است.</p>
+
+   <h1>از بازار تا فرصت؛<br>معلومات افغانستان</h1>
+
+   <p>
+    در افغان‌نما معلومات مربوط به نرخ اسعار، قیمت طلا،
+    مواد غذایی، موبایل‌ها، فرصت‌های کاری و بورسیه‌های
+    تحصیلی را در یک‌جا پیدا کن.
+    هدف ما نشر معلومات روشن، دارای منبع و تاریخ به‌روزرسانی است.
+   </p>
+
    <div class="hero-actions">
     <a class="btn btn-light" href="#market">دیدن قیمت‌های بازار</a>
     <a class="btn btn-glass" href="#opportunities">جستجوی فرصت‌ها</a>
    </div>
   </div>
+
   <div class="hero-card">
    <h3>بخش‌های اصلی افغان‌نما</h3>
-   <div class="hero-stat"><span>قیمت اسعار و طلا</span><span>بازار</span></div>
+   <div class="hero-stat"><span>نرخ اسعار</span><span>بازار</span></div>
+   <div class="hero-stat"><span>قیمت طلا</span><span>بازار</span></div>
    <div class="hero-stat"><span>مواد غذایی و موبایل</span><span>بازار</span></div>
    <div class="hero-stat"><span>استخدام و کاریابی</span><span>فرصت‌ها</span></div>
    <div class="hero-stat"><span>بورسیه و آموزش</span><span>فرصت‌ها</span></div>
-   <div class="notice">قیمت‌ها و اعلان‌ها باید پیش از نشر از منبع معتبر بررسی شوند.</div>
+
+   <div class="notice">
+    قیمت‌ها و اعلان‌ها باید پیش از نشر از منبع معتبر بررسی شوند.
+   </div>
   </div>
+
  </div>
 </section>
 
 <section class="section" id="market">
  <div class="container">
+
   <div class="section-head">
-   <div><div class="kicker">بازار افغانستان</div><h2>قیمت‌های روز بازار</h2></div>
-   <p class="section-desc">نرخ اسعار، طلا، مواد غذایی و موبایل. شهر، واحد، منبع و زمان ثبت هر قیمت مشخص می‌شود.</p>
+   <div>
+    <div class="kicker">بازار افغانستان</div>
+    <h2>قیمت‌های بازار</h2>
+   </div>
+   <p class="section-desc">
+    نرخ اسعار، طلا، مواد غذایی و موبایل.
+    شهر، واحد، منبع و زمان ثبت هر قیمت مشخص می‌شود.
+   </p>
   </div>
+
   <div class="tabs" id="marketTabs">
    <button class="tab active" data-category="همه">همه قیمت‌ها</button>
    <button class="tab" data-category="اسعار">اسعار</button>
@@ -148,56 +444,112 @@ footer p{font-size:11px;color:#a9c0b3;margin-top:15px}
    <button class="tab" data-category="مواد غذایی">مواد غذایی</button>
    <button class="tab" data-category="موبایل">موبایل</button>
   </div>
+
   <div class="toolbar">
-   <input class="field search" id="marketSearch" placeholder="جستجوی نام جنس یا شهر...">
+   <input class="field search" id="marketSearch"
+    placeholder="جستجوی نام جنس یا شهر...">
+
    <select class="field" id="cityFilter">
     <option value="همه">همه شهرها</option>
-    <option>کابل</option><option>هرات</option>
-    <option>مزارشریف</option><option>قندهار</option>
+    <option>کابل</option>
+    <option>هرات</option>
+    <option>مزارشریف</option>
+    <option>قندهار</option>
     <option>جلال‌آباد</option>
    </select>
   </div>
+
   <div class="cards" id="marketCards"></div>
+
  </div>
 </section>
 
 <section class="section" id="opportunities" style="background:#eaf2ed">
  <div class="container">
+
   <div class="section-head">
-   <div><div class="kicker">کار و آموزش</div><h2>فرصت‌های کاری و بورسیه</h2></div>
-   <p class="section-desc">اعلان‌های استخدام، بورسیه‌ها و برنامه‌های آموزشی با لینک منبع و تاریخ ختم ثبت‌نام.</p>
+   <div>
+    <div class="kicker">کار و آموزش</div>
+    <h2>فرصت‌های کاری و بورسیه</h2>
+   </div>
+   <p class="section-desc">
+    اعلان‌های استخدام، بورسیه‌ها و برنامه‌های آموزشی
+    با لینک منبع و تاریخ ختم ثبت‌نام.
+   </p>
   </div>
+
   <div class="tabs" id="opportunityTabs">
    <button class="tab active" data-type="همه">همه فرصت‌ها</button>
    <button class="tab" data-type="وظیفه">وظیفه</button>
    <button class="tab" data-type="بورسیه">بورسیه</button>
    <button class="tab" data-type="آموزشی">آموزشی</button>
   </div>
+
   <div class="toolbar">
-   <input class="field search" id="opSearch" placeholder="جستجوی عنوان، اداره یا شهر...">
+   <input class="field search" id="opSearch"
+    placeholder="جستجوی عنوان، اداره یا شهر...">
+
    <select class="field" id="opCityFilter">
     <option value="همه">همه محل‌ها</option>
-    <option>کابل</option><option>هرات</option>
-    <option>مزارشریف</option><option>قندهار</option>
-    <option>آنلاین</option><option>خارج از کشور</option>
+    <option>کابل</option>
+    <option>هرات</option>
+    <option>مزارشریف</option>
+    <option>قندهار</option>
+    <option>آنلاین</option>
+    <option>خارج از کشور</option>
    </select>
   </div>
+
   <div class="cards" id="opportunityCards"></div>
+
  </div>
 </section>
 
 <section class="section" id="about">
  <div class="container">
+
   <div class="section-head">
-   <div><div class="kicker">چگونه کار می‌کنیم؟</div><h2>اعتماد با بررسی معلومات</h2></div>
-   <p class="section-desc">معلومات دقیق از تعداد زیاد مطالب بی‌منبع ارزشمندتر است.</p>
+   <div>
+    <div class="kicker">چگونه کار می‌کنیم؟</div>
+    <h2>اعتماد با بررسی معلومات</h2>
+   </div>
+   <p class="section-desc">
+    معلومات دقیق از تعداد زیاد مطالب بی‌منبع ارزشمندتر است.
+   </p>
   </div>
+
   <div class="how-grid">
-   <div class="how"><b>۱</b><h3>جمع‌آوری</h3><p>معلومات از منابع رسمی، فروشندگان یا اعلان‌کنندگان اصلی جمع‌آوری می‌شود.</p></div>
-   <div class="how"><b>۲</b><h3>بررسی</h3><p>تاریخ، شهر، واحد قیمت و لینک منبع پیش از نشر بررسی می‌گردد.</p></div>
-   <div class="how"><b>۳</b><h3>به‌روزرسانی</h3><p>قیمت یا اعلان قدیمی اصلاح یا از فهرست فعال حذف می‌شود.</p></div>
+   <div class="how">
+    <b>۱</b>
+    <h3>جمع‌آوری</h3>
+    <p>
+     معلومات از منابع رسمی، فروشندگان یا اعلان‌کنندگان اصلی
+     جمع‌آوری می‌شود.
+    </p>
+   </div>
+
+   <div class="how">
+    <b>۲</b>
+    <h3>بررسی</h3>
+    <p>
+     تاریخ، شهر، واحد قیمت و لینک منبع پیش از نشر بررسی می‌گردد.
+    </p>
+   </div>
+
+   <div class="how">
+    <b>۳</b>
+    <h3>به‌روزرسانی</h3>
+    <p>
+     قیمت یا اعلان قدیمی اصلاح یا از فهرست فعال حذف می‌شود.
+    </p>
+   </div>
   </div>
-  <div class="notice">یادآوری: افغان‌نما تضمین‌کنندهٔ وظیفه، بورسیه یا صحت همیشگی قیمت‌ها نیست. پیش از پرداخت پول یا فرستادن اسناد شخصی، منبع اصلی را بررسی کنید.</div>
+
+  <div class="notice">
+   افغان‌نما تضمین‌کننده وظیفه، بورسیه یا صحت همیشگی قیمت‌ها نیست.
+   پیش از پرداخت پول یا فرستادن اسناد شخصی، منبع اصلی را بررسی کنید.
+  </div>
+
  </div>
 </section>
 
@@ -206,98 +558,231 @@ footer p{font-size:11px;color:#a9c0b3;margin-top:15px}
   <div class="submit-box">
    <div>
     <h2 style="font-size:22px">معلومات تازه دارید؟</h2>
-    <p>معلومات معتبر را با منبع و تاریخ بررسی کنید. در نسخه فعلی، مدیر ویب‌سایت معلومات را دستی ثبت می‌کند.</p>
+    <p>
+     معلومات معتبر را با منبع و تاریخ بررسی کنید.
+     در نسخه فعلی، مدیر ویب‌سایت معلومات را دستی ثبت می‌کند.
+    </p>
    </div>
    <a class="btn" href="#about">درباره روش نشر معلومات</a>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container">
+
   <div class="footer-row">
-   <div class="brand"><span class="brand-mark">ا</span><span>افغان‌نما<small style="color:#a9c0b3">معلومات بازار و فرصت‌های افغانستان</small></span></div>
+   <div class="brand">
+    <span class="brand-mark">ا</span>
+    <span>
+     افغان‌نما
+     <small style="color:#a9c0b3">
+      معلومات بازار و فرصت‌های افغانستان
+     </small>
+    </span>
+   </div>
+
    <div class="footer-links">
     <a href="#market">قیمت بازار</a>
     <a href="#opportunities">فرصت‌ها</a>
     <a href="#about">درباره ما</a>
    </div>
   </div>
-  <p>© ۲۰۲۶ افغان‌نما. این ویب‌سایت وابسته به اداره دولتی یا نهاد استخدام‌کننده نیست.</p>
+
+  <p>
+   © ۲۰۲۶ افغان‌نما. این ویب‌سایت وابسته به اداره دولتی
+   یا نهاد استخدام‌کننده نیست.
+  </p>
+
  </div>
 </footer>
+
 <script>
+
+/* =====================================
+   معلومات بازار
+   برای اضافه‌کردن قیمت جدید، یک مورد
+   را در همین فهرست اضافه کن.
+===================================== */
+
 const MARKET_DATA = [
+
+ /* اسعار - بانک مرکزی افغانستان */
+
  {
   category:"اسعار",
   name:"۱ دالر امریکایی",
-  price:"67.10",
+  price:"67.0925",
   unit:"افغانی",
   city:"کابل",
-  updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده بازار؛ نرخ خرید و فروش ممکن است فرق داشته باشد."
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی؛ نرخ بازار آزاد ممکن است فرق داشته باشد."
  },
+
  {
   category:"اسعار",
   name:"۱ یورو",
-  price:"72.70",
+  price:"72.7230",
   unit:"افغانی",
   city:"کابل",
-  updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده بازار؛ نرخ خرید و فروش ممکن است فرق داشته باشد."
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
  },
- {
-  category:"اسعار",
-  name:"۱۰۰۰ کلدار پاکستانی",
-  price:"236",
-  unit:"افغانی",
-  city:"کابل",
-  updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده برای ۱۰۰۰ کلدار پاکستانی."
- },
+
  {
   category:"اسعار",
   name:"۱ پوند انگلیسی",
-  price:"86.50",
+  price:"86.5875",
   unit:"افغانی",
   city:"کابل",
-  updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده بازار."
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
  },
+
+ {
+  category:"اسعار",
+  name:"۱۰۰۰ کلدار پاکستانی",
+  price:"239",
+  unit:"افغانی",
+  city:"کابل",
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی برای ۱۰۰۰ کلدار."
+ },
+
  {
   category:"اسعار",
   name:"۱ درهم امارات",
-  price:"18.27",
+  price:"18.2210",
   unit:"افغانی",
   city:"کابل",
-  updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده بازار."
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
  },
+
  {
   category:"اسعار",
   name:"۱ ریال سعودی",
-  price:"17.87",
+  price:"17.7245",
   unit:"افغانی",
   city:"کابل",
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
+ },
+
+ {
+  category:"اسعار",
+  name:"۱ فرانک سویس",
+  price:"78.4300",
+  unit:"افغانی",
+  city:"کابل",
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
+ },
+
+ {
+  category:"اسعار",
+  name:"۱ یوان چین",
+  price:"10.6638",
+  unit:"افغانی",
+  city:"کابل",
+  updated:"۱۴۰۵/۰۹/۱۹",
+  sourceName:"بانک مرکزی افغانستان",
+  source:"https://dab.gov.af/index.php/exchange-rates?field_date_value=2026",
+  note:"نرخ فروش نقدی رسمی."
+ },
+
+ /* طلا - قیمت مرجع هر گرام */
+
+ {
+  category:"طلا",
+  name:"طلای ۲۴ عیار",
+  price:"8033.42",
+  unit:"افغانی / گرام",
+  city:"کابل",
   updated:"۱۴۰۵/۰۹/۲۰",
-  sourceName:"SARAFI.AF",
-  source:"https://sarafi.af/en",
-  note:"نرخ گزارش‌شده بازار."
+  sourceName:"MeltValue",
+  source:"https://meltvalue.com/af/gold-price",
+  note:"قیمت مرجع طلای خام؛ مزد ساخت و سود فروشنده شامل نیست."
+ },
+
+ {
+  category:"طلا",
+  name:"طلای ۲۲ عیار",
+  price:"7364.24",
+  unit:"افغانی / گرام",
+  city:"کابل",
+  updated:"۱۴۰۵/۰۹/۲۰",
+  sourceName:"MeltValue",
+  source:"https://meltvalue.com/af/gold-price",
+  note:"قیمت مرجع طلای خام؛ قیمت دکان ممکن است فرق داشته باشد."
+ },
+
+ {
+  category:"طلا",
+  name:"طلای ۱۸ عیار",
+  price:"6025.07",
+  unit:"افغانی / گرام",
+  city:"کابل",
+  updated:"۱۴۰۵/۰۹/۲۰",
+  sourceName:"MeltValue",
+  source:"https://meltvalue.com/af/gold-price",
+  note:"قیمت مرجع طلای خام؛ مزد ساخت شامل نیست."
  }
+
 ];
 
-const OPPORTUNITY_DATA = [];
+
+/* =====================================
+   فرصت‌ها
+   معلومات تأییدشده را اینجا اضافه کن.
+===================================== */
+
+const OPPORTUNITY_DATA = [
+
+ /*
+ مثال برای اضافه‌کردن وظیفه:
+
+ {
+  type:"وظیفه",
+  title:"نام وظیفه",
+  organization:"نام اداره",
+  city:"کابل",
+  description:"توضیحات وظیفه",
+  deadline:"تاریخ ختم",
+  updated:"تاریخ بررسی",
+  source:"https://example.com",
+  active:true
+ }
+
+ مثال برای بورسیه:
+ type:"بورسیه"
+
+ مثال برای آموزش:
+ type:"آموزشی"
+ */
+
+];
+
+
+/* =====================================
+   تنظیمات و نمایش معلومات
+===================================== */
 
 let marketCategory="همه";
 let opportunityType="همه";
@@ -315,8 +800,11 @@ function closeMenu(){
 function safeLink(url){
  try{
   const parsed=new URL(url);
-  return ["http:","https:"].includes(parsed.protocol)?parsed.href:"";
- }catch{return "";}
+  return ["http:","https:"].includes(parsed.protocol)
+   ?parsed.href:"";
+ }catch{
+  return "";
+ }
 }
 
 function escapeHTML(value){
@@ -329,45 +817,68 @@ function escapeHTML(value){
  }[c]));
 }
 
+
+/* نمایش قیمت‌های بازار */
+
 function renderMarket(){
+
  const q=$("marketSearch").value.trim().toLowerCase();
  const city=$("cityFilter").value;
 
  const rows=MARKET_DATA.filter(x=>
   (marketCategory==="همه"||x.category===marketCategory)&&
   (city==="همه"||x.city===city)&&
-  [x.name,x.category,x.city,x.note].join(" ").toLowerCase().includes(q)
+  [x.name,x.category,x.city,x.note]
+   .join(" ").toLowerCase().includes(q)
  );
 
- $("marketCards").innerHTML=rows.length?rows.map(x=>`
+ $("marketCards").innerHTML=rows.length
+ ?rows.map(x=>`
+
   <article class="card">
+
    <div class="card-top">
     <span class="tag">${escapeHTML(x.category)}</span>
     <span class="date">${escapeHTML(x.updated)}</span>
    </div>
+
    <h3>${escapeHTML(x.name)}</h3>
+
    <div class="price">
     ${escapeHTML(x.price)}
-    <small style="font-size:12px">${escapeHTML(x.unit)}</small>
+    <small>${escapeHTML(x.unit)}</small>
    </div>
+
    <p>${escapeHTML(x.note)}</p>
+
    <div class="card-foot">
     <span>${escapeHTML(x.city)}</span>
     <span>
-     <a href="${safeLink(x.source)}" target="_blank" rel="noopener">
-      منبع: ${escapeHTML(x.sourceName)} ↗
+     <a href="${safeLink(x.source)}"
+       target="_blank" rel="noopener">
+       منبع: ${escapeHTML(x.sourceName)} ↗
      </a>
     </span>
    </div>
+
   </article>
- `).join(""):`
+
+ `).join("")
+ :`
+
   <div class="empty">
    <strong>فعلاً قیمت تأییدشده‌ای ثبت نشده است.</strong>
    پس از بررسی قیمت و منبع معتبر، معلومات نشر می‌شود.
-  </div>`;
+  </div>
+
+ `;
 }
 
+
+/* نمایش وظایف و بورسیه‌ها */
+
 function renderOpportunities(){
+
  const q=$("opSearch").value.trim().toLowerCase();
  const city=$("opCityFilter").value;
 
@@ -375,68 +886,121 @@ function renderOpportunities(){
   x.active!==false&&
   (opportunityType==="همه"||x.type===opportunityType)&&
   (city==="همه"||x.city===city)&&
-  [x.title,x.organization,x.city,x.description,x.type].join(" ").toLowerCase().includes(q)
+  [x.title,x.organization,x.city,x.description,x.type]
+   .join(" ").toLowerCase().includes(q)
  );
 
- $("opportunityCards").innerHTML=rows.length?rows.map(x=>`
+ $("opportunityCards").innerHTML=rows.length
+ ?rows.map(x=>`
+
   <article class="card">
+
    <div class="card-top">
     <span class="tag">${escapeHTML(x.type)}</span>
-    <span class="date">بررسی: ${escapeHTML(x.updated||"نامشخص")}</span>
+    <span class="date">
+     بررسی: ${escapeHTML(x.updated||"نامشخص")}
+    </span>
    </div>
+
    <h3>${escapeHTML(x.title)}</h3>
+
    <p>
     <b>${escapeHTML(x.organization||"اداره مشخص نشده")}</b>
     • ${escapeHTML(x.city||"محل مشخص نیست")}
    </p>
+
    <p>${escapeHTML(x.description||"")}</p>
+
    <div class="card-foot">
-    <span>ختم ثبت‌نام: ${escapeHTML(x.deadline||"مشخص نیست")}</span>
     <span>
-     <a href="${safeLink(x.source)}" target="_blank" rel="noopener">
-      منبع و درخواست ↗
+     ختم ثبت‌نام: ${escapeHTML(x.deadline||"مشخص نیست")}
+    </span>
+
+    <span>
+     <a href="${safeLink(x.source)}"
+       target="_blank" rel="noopener">
+       منبع و درخواست ↗
      </a>
     </span>
    </div>
+
   </article>
- `).join(""):`
+
+ `).join("")
+ :`
+
   <div class="empty">
    <strong>فعلاً فرصت تأییدشده‌ای ثبت نشده است.</strong>
    اعلان‌ها پس از بررسی منبع اصلی در این بخش اضافه می‌شوند.
-  </div>`;
+  </div>
+
+ `;
 }
 
+
+/* دکمه‌های دسته‌بندی بازار */
+
 document.querySelectorAll("#marketTabs .tab").forEach(btn=>{
+
  btn.addEventListener("click",()=>{
-  document.querySelectorAll("#marketTabs .tab").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll("#marketTabs .tab")
+   .forEach(b=>b.classList.remove("active"));
+
   btn.classList.add("active");
   marketCategory=btn.dataset.category;
+
   renderMarket();
+
  });
+
 });
+
+
+/* دکمه‌های دسته‌بندی فرصت‌ها */
 
 document.querySelectorAll("#opportunityTabs .tab").forEach(btn=>{
+
  btn.addEventListener("click",()=>{
-  document.querySelectorAll("#opportunityTabs .tab").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll("#opportunityTabs .tab")
+   .forEach(b=>b.classList.remove("active"));
+
   btn.classList.add("active");
   opportunityType=btn.dataset.type;
+
   renderOpportunities();
+
  });
+
 });
 
+
+/* جستجو و فیلتر بازار */
+
 ["marketSearch","cityFilter"].forEach(id=>{
+
  $(id).addEventListener(
   id==="marketSearch"?"input":"change",
   renderMarket
  );
+
 });
 
+
+/* جستجو و فیلتر فرصت‌ها */
+
 ["opSearch","opCityFilter"].forEach(id=>{
+
  $(id).addEventListener(
   id==="opSearch"?"input":"change",
   renderOpportunities
  );
+
 });
+
+
+/* تاریخ امروز */
 
 $("todayText").textContent="تاریخ امروز: "+
  new Intl.DateTimeFormat(
@@ -444,8 +1008,12 @@ $("todayText").textContent="تاریخ امروز: "+
   {dateStyle:"long"}
  ).format(new Date());
 
+
+/* اجرای اولیه */
+
 renderMarket();
 renderOpportunities();
+
 </script>
 
 </body>
