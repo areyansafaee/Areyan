@@ -1,3 +1,5 @@
+این نسخهٔ کامل با انیمیشن رنگی روی **BEYOND** آماده است؛ کود قبلی را یک‌جا با این جایگزین کن:
+
 ```html
 <!DOCTYPE html>
 <html lang="fa-AF" dir="rtl">
@@ -16,7 +18,6 @@
     :root {
       color-scheme: dark;
       --bg: #0a101b;
-      --surface: #101a29;
       --white: #f5f7fb;
       --muted: #aab5c6;
       --teal: #83e9dc;
@@ -26,10 +27,7 @@
       --font: "Vazirmatn", Tahoma, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-    }
+    * { box-sizing: border-box; margin: 0; }
 
     html {
       min-width: 320px;
@@ -61,10 +59,6 @@
         linear-gradient(90deg, rgba(235, 242, 255, .035) 1px, transparent 1px);
       background-size: 72px 72px;
       mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    }
-
-    button, a {
-      font: inherit;
     }
 
     .page {
@@ -125,9 +119,7 @@
       letter-spacing: 2.5px;
     }
 
-    .brand-name > span {
-      color: var(--teal);
-    }
+    .brand-name > span { color: var(--teal); }
 
     .brand-name small {
       display: block;
@@ -143,7 +135,6 @@
       gap: 10px;
       color: #b7c0ce;
       font-size: 11px;
-      font-weight: 400;
     }
 
     .live-dot {
@@ -186,7 +177,6 @@
       color: var(--teal);
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: .35px;
     }
 
     .eyebrow::before {
@@ -203,17 +193,23 @@
       letter-spacing: -.075em;
     }
 
-    h1 span {
-      display: block;
-    }
+    h1 span { display: block; }
 
     h1 .second {
       margin-top: 10px;
       padding-bottom: .08em;
-      background: linear-gradient(105deg, #f5eddd 2%, #c0b1ff 47%, #83e9dc 95%);
+      background: linear-gradient(
+        100deg,
+        #83e9dc 0%,
+        #b2a3ff 35%,
+        #e8cc98 68%,
+        #83e9dc 100%
+      );
+      background-size: 300% 300%;
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
+      animation: beyond-colors 7s ease-in-out infinite;
     }
 
     .description {
@@ -299,16 +295,12 @@
       border-radius: 12px;
       background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
       box-shadow: 0 14px 40px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.1);
-      -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       color: #e6e9f2;
       font-size: 10px;
     }
 
-    .art-caption span {
-      color: var(--teal);
-      font-size: 14px;
-    }
+    .art-caption span { color: var(--teal); font-size: 14px; }
 
     .ribbon {
       fill: none;
@@ -323,13 +315,8 @@
       animation: float 7s ease-in-out infinite;
     }
 
-    .glass-shape.fast {
-      animation-duration: 5.7s;
-    }
-
-    .glass-shape.slow {
-      animation-duration: 9s;
-    }
+    .glass-shape.fast { animation-duration: 5.7s; }
+    .glass-shape.slow { animation-duration: 9s; }
 
     .platform {
       transform-box: fill-box;
@@ -364,6 +351,11 @@
       letter-spacing: 2.6px;
     }
 
+    @keyframes beyond-colors {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
     @keyframes rise-in {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
@@ -393,10 +385,6 @@
       to { stroke-dashoffset: -1800; }
     }
 
-    @media (min-width: 1500px) {
-      .wrap { width: min(1320px, calc(100% - 112px)); }
-    }
-
     @media (max-width: 900px) {
       .wrap { width: min(100% - 64px, 760px); }
       .hero {
@@ -416,26 +404,14 @@
       .brand-name small { font-size: 8px; }
       .nav-note { gap: 8px; font-size: 9px; }
       main { padding-block: 34px 24px; }
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+      .hero { grid-template-columns: 1fr; gap: 0; }
       .copy { padding-top: 4px; }
       .eyebrow { margin-bottom: 19px; }
       h1 { font-size: clamp(60px, 14.8vw, 88px); }
       h1 .second { margin-top: 6px; }
-      .description {
-        max-width: 440px;
-        margin-top: 17px;
-        font-size: 13px;
-        line-height: 2.15;
-      }
+      .description { max-width: 440px; margin-top: 17px; font-size: 13px; line-height: 2.15; }
       .signature { margin-top: 22px; font-size: 9px; }
-      .art {
-        width: min(116%, 620px);
-        max-width: none;
-        margin: -2px -8% -8px;
-      }
+      .art { width: min(116%, 620px); max-width: none; margin: -2px -8% -8px; }
       .art-caption { right: 5%; bottom: 7%; padding: 9px 12px; font-size: 9px; }
       .art-number { top: 7%; left: 6%; }
       .site-footer { min-height: 52px; }
