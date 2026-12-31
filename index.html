@@ -2,624 +2,377 @@
 <!DOCTYPE html>
 <html lang="fa-AF" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a101b">
-  <meta name="description" content="AREYAN — بازار آنلاین کابل؛ محصولات فروشگاه‌ها را ببینید و با فروشندگان تماس بگیرید.">
-  <title>AREYAN — بازار آنلاین کابل</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کانون علم | مرکز آموزشی و علوم ساینسی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
-  <style>
-   h1 > span:first-child {
-  background: linear-gradient(
-    100deg,
-    #83e9dc 0%,
-    #b2a3ff 35%,
-    #e8cc98 68%,
-    #83e9dc 100%
-  );
-  background-size: 300% 300%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: beyond-colors 7s ease-in-out infinite;
+:root{
+--bg:#f3f7ff;--surface:#fff;--text:#10233d;--heading:#071b3b;
+--muted:#63738a;--border:#e5edfa;--blue:#0755b5;--gold:#ffc400;
+--gold-text:#071b3b;--icon-bg:#eaf3ff;--shadow:0 10px 30px #071b3b0c;
+--header-bg:#ffffffed;--footer:#04132b;--footer-text:#d3e2f7;
+--check-bg:#dff8ec;--check:#087e55
 }
 
-h1 .second {
-  background: linear-gradient(
-    100deg,
-    #83e9dc 0%,
-    #b2a3ff 35%,
-    #e8cc98 68%,
-    #83e9dc 100%
-  );
-  background-size: 300% 300%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: beyond-colors 7s ease-in-out infinite;
-  animation-delay: -3.5s;
+body.dark{
+--bg:#091426;--surface:#111f35;--text:#d8e5f7;--heading:#f0f5ff;
+--muted:#a0b2ca;--border:#263952;--blue:#72b2ff;--gold:#ffd45a;
+--gold-text:#101b2c;--icon-bg:#1d3554;--shadow:0 10px 30px #0003;
+--header-bg:#101d30ed;--footer:#050c17;--footer-text:#c4d3e8;
+--check-bg:#153b32;--check:#6ee7b7
 }
-    :root {
-      color-scheme: dark;
-      --bg: #0a101b;
-      --white: #f5f7fb;
-      --muted: #aab5c6;
-      --teal: #83e9dc;
-      --violet: #b2a3ff;
-      --gold: #e8cc98;
-      --line: rgba(226, 235, 255, .12);
-      --font: "Vazirmatn", Tahoma, sans-serif;
-    }
 
-    * { box-sizing: border-box; margin: 0; }
+body{
+font-family:Vazirmatn,Tahoma,sans-serif;
+background:var(--bg);color:var(--text);line-height:1.8;
+transition:background .3s,color .3s
+}
+a{text-decoration:none;color:inherit}
 
-    html {
-      min-width: 320px;
-      min-height: 100%;
-      background: var(--bg);
-    }
+header{
+background:var(--header-bg);backdrop-filter:blur(12px);
+position:sticky;top:0;z-index:100;padding:14px 5%;
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;box-shadow:0 5px 25px #071b3b12;
+border-bottom:1px solid var(--border)
+}
 
-    body {
-      min-width: 320px;
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--white);
-      font-family: var(--font);
-      background:
-        radial-gradient(ellipse at 75% 46%, rgba(46, 83, 107, .26), transparent 37rem),
-        radial-gradient(ellipse at 18% 92%, rgba(91, 66, 133, .18), transparent 31rem),
-        linear-gradient(145deg, #0a101b 0%, #0d1421 55%, #0a111d 100%);
-    }
+.brand{
+display:flex;align-items:center;gap:12px;
+color:var(--heading);font-weight:900;font-size:21px
+}
+.logo{
+width:52px;height:52px;border-radius:15px;
+background:linear-gradient(145deg,#0755b5,#071b3b);
+display:grid;place-items:center;color:#ffc400;font-size:28px
+}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500}
 
-    body::before {
-      position: fixed;
-      z-index: 0;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      opacity: .19;
-      background-image:
-        linear-gradient(rgba(235, 242, 255, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(235, 242, 255, .035) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    }
+nav{display:flex;gap:20px;font-size:14px;font-weight:700}
+nav a:hover{color:var(--blue)}
 
-    .page {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      min-height: 100svh;
-      flex-direction: column;
-    }
+.btn{
+display:inline-block;background:var(--gold);color:var(--gold-text);
+padding:12px 22px;border-radius:12px;font-weight:900;
+transition:.25s;border:0;cursor:pointer
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0002}
 
-    .wrap {
-      width: min(1240px, calc(100% - 96px));
-      margin-inline: auto;
-    }
+.theme-btn,.menu-toggle{
+display:flex;align-items:center;justify-content:center;gap:8px;
+padding:10px 14px;border-radius:12px;border:1px solid var(--border);
+background:var(--surface);color:var(--text);
+font-family:inherit;font-size:14px;font-weight:700;
+cursor:pointer;transition:.25s;white-space:nowrap
+}
+.menu-toggle{font-size:25px;padding:5px 13px}
+.theme-btn:hover,.menu-toggle:hover{border-color:var(--gold)}
 
-    .site-header {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      height: 86px;
-      flex: 0 0 auto;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-    }
+.menu-area{position:relative}
+.dropdown-menu{
+display:none;position:absolute;top:65px;right:0;
+width:270px;max-height:75vh;overflow-y:auto;
+background:var(--surface);border:1px solid var(--border);
+border-radius:15px;box-shadow:0 15px 40px #0003;padding:10px;
+z-index:200
+}
+.dropdown-menu.show{display:block}
+.dropdown-menu a{
+display:block;padding:12px 15px;color:var(--text);
+border-radius:10px;font-weight:700;transition:.2s
+}
+.dropdown-menu a:hover{background:var(--icon-bg);color:var(--blue)}
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+.header-actions{display:flex;align-items:center;gap:10px}
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--white);
-      text-decoration: none;
-    }
+.hero{
+min-height:540px;
+background:radial-gradient(circle at 15% 20%,#176dc9,transparent 32%),
+linear-gradient(115deg,#0b3971,#071b3b 65%);
+color:white;padding:75px 7%;
+display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:35px;overflow:hidden
+}
+.hero h1{font-size:clamp(30px,4.4vw,55px);line-height:1.4;font-weight:900;margin:15px 0}
+.hero h1 span{color:#ffc400;display:block}
+.hero p{color:#d9e8ff;margin-bottom:25px;max-width:580px}
+.eyebrow{color:#ffc400;font-weight:900}
 
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      flex: 0 0 auto;
-      place-items: center;
-      border: 1px solid rgba(178, 163, 255, .52);
-      border-radius: 13px;
-      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.025));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(4, 7, 15, .2);
-      color: #c2b7ff;
-      font: 800 22px Arial, sans-serif;
-    }
+.art{display:grid;place-items:center;min-height:330px}
+.art-circle{
+width:min(350px,90%);aspect-ratio:1;border-radius:48%;
+background:linear-gradient(145deg,#3d8be6,#0a2a58);
+border:1px solid #ffffff35;display:grid;place-items:center;
+font-size:150px;box-shadow:inset 0 0 70px #ffffff17,0 30px 60px #0003;
+animation:float 5s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-13px) rotate(2deg)}}
 
-    .brand-name {
-      direction: ltr;
-      font: 800 19px/1 Arial, sans-serif;
-      letter-spacing: 2.5px;
-    }
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+width:85%;max-width:1000px;margin:-30px auto 0;position:relative
+}
+.stat{
+background:var(--surface);padding:20px;text-align:center;
+border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--border)
+}
+.stat b{display:block;color:var(--blue);font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
 
-    .brand-name > span { color: var(--teal); }
+section{padding:75px 6%}
+.head{text-align:center;margin-bottom:35px}
+.head h2{font-size:clamp(25px,3vw,38px);color:var(--heading)}
+.head p{color:var(--muted);margin-top:8px}
 
-    .brand-name small {
-      display: block;
-      margin-top: 7px;
-      color: #8290a6;
-      font: 9px/1 Arial, sans-serif;
-      letter-spacing: 2.2px;
-    }
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+background:var(--surface);padding:25px;border-radius:20px;
+border:1px solid var(--border);box-shadow:var(--shadow);transition:.25s
+}
+.card:hover{transform:translateY(-7px);box-shadow:0 20px 40px #071b3b15}
+.icon{
+width:60px;height:60px;border-radius:17px;background:var(--icon-bg);
+display:grid;place-items:center;font-size:30px;margin-bottom:15px
+}
+.card h3{color:var(--heading);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
 
-    .nav-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #b7c0ce;
-      font-size: 11px;
-    }
+.about{
+background:var(--surface);display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:40px
+}
+.about-art{
+background:linear-gradient(140deg,#0b5ab3,#071b3b);
+min-height:280px;border-radius:28px;display:grid;place-items:center;font-size:110px
+}
+.about h2{font-size:32px;color:var(--heading);margin-bottom:15px}
+.about p{color:var(--muted);margin-bottom:20px}
+ul{list-style:none}
+li{margin:8px 0}
+li:before{
+content:"✓";color:var(--check);background:var(--check-bg);
+border-radius:50%;padding:1px 7px;margin-left:9px;font-weight:900
+}
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--teal);
-      box-shadow: 0 0 0 4px rgba(131,233,220,.09), 0 0 13px rgba(131,233,220,.7);
-      animation: pulse 2.8s ease-in-out infinite;
-    }
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{
+text-align:center;background:var(--surface);border-radius:18px;
+padding:25px;box-shadow:var(--shadow);border:1px solid var(--border)
+}
+.contact-card span{font-size:30px}
+.contact-card h3{color:var(--heading);margin:8px}
+.contact-card p{color:var(--muted);font-size:14px}
+.contact-card a{color:var(--blue);font-weight:700}
 
-    main {
-      display: flex;
-      width: 100%;
-      flex: 1 0 auto;
-      align-items: center;
-      padding-block: 34px 42px;
-    }
+footer{
+background:var(--footer);color:var(--footer-text);
+padding:35px 6%;display:flex;justify-content:space-between;
+gap:20px;flex-wrap:wrap;font-size:13px
+}
+footer b{color:#ffc400;font-size:17px}
+footer a{color:#ffc400}
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr);
-      align-items: center;
-      gap: clamp(18px, 4vw, 64px);
-    }
+@media(max-width:850px){
+nav{gap:10px;font-size:12px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.hero{padding:55px 5%}
+}
 
-    .copy {
-      position: relative;
-      z-index: 1;
-      padding-block: 14px;
-      animation: rise-in .85s .08s both;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 25px;
-      color: var(--teal);
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .eyebrow::before {
-      width: 32px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--teal), rgba(131,233,220,.16));
-      content: "";
-    }
-
-    h1 {
-      direction: ltr;
-      text-align: right;
-      font: 800 clamp(58px, 7.7vw, 98px)/.98 Arial, sans-serif;
-      letter-spacing: -.075em;
-    }
-
-    h1 span { display: block; }
-
-    h1 .second {
-      margin-top: 10px;
-      padding-bottom: .08em;
-      background: linear-gradient(
-        100deg,
-        #83e9dc 0%,
-        #b2a3ff 35%,
-        #e8cc98 68%,
-        #83e9dc 100%
-      );
-      background-size: 300% 300%;
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-      animation: beyond-colors 7s ease-in-out infinite;
-    }
-
-    .description {
-      max-width: 390px;
-      margin-top: 26px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 300;
-      line-height: 2.35;
-    }
-
-    .signature {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-top: 35px;
-      color: #b1bdd0;
-      direction: ltr;
-      font: 10px/1.5 Arial, sans-serif;
-      letter-spacing: 2.8px;
-    }
-
-    .signature::before {
-      width: 38px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--teal), var(--violet));
-      content: "";
-    }
-
-    .art {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      max-width: 720px;
-      aspect-ratio: 1.14;
-      margin-inline: auto;
-      animation: rise-in 1s .18s both;
-    }
-
-    .art svg {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .art-glow {
-      position: absolute;
-      z-index: 0;
-      top: 18%;
-      left: 14%;
-      width: 72%;
-      height: 67%;
-      border-radius: 50%;
-      background: conic-gradient(from 35deg, rgba(131,233,220,.10), rgba(178,163,255,.24), rgba(232,204,152,.12), rgba(131,233,220,.10));
-      filter: blur(58px);
-      animation: glow-breathe 8s ease-in-out infinite;
-    }
-
-    .art-number {
-      position: absolute;
-      z-index: 2;
-      top: 5%;
-      left: 3%;
-      color: rgba(190, 201, 219, .68);
-      direction: ltr;
-      font: 9px Arial, sans-serif;
-      letter-spacing: 2.7px;
-    }
-
-    .art-caption {
-      position: absolute;
-      z-index: 2;
-      right: 1.5%;
-      bottom: 5.5%;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 15px;
-      border: 1px solid rgba(235,241,255,.17);
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
-      box-shadow: 0 14px 40px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.1);
-      backdrop-filter: blur(16px);
-      color: #e6e9f2;
-      font-size: 10px;
-    }
-
-    .art-caption span { color: var(--teal); font-size: 14px; }
-
-    .ribbon {
-      fill: none;
-      stroke-linecap: round;
-      stroke-dasharray: 900;
-      animation: flow 18s linear infinite;
-    }
-
-    .glass-shape {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .glass-shape.fast { animation-duration: 5.7s; }
-    .glass-shape.slow { animation-duration: 9s; }
-
-    .platform {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: platform-float 8s ease-in-out infinite;
-    }
-
-    .site-footer {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      min-height: 58px;
-      flex: 0 0 auto;
-      align-items: center;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: #8692a6;
-      direction: ltr;
-      font: 9px Arial, sans-serif;
-      letter-spacing: 1.7px;
-    }
-
-    .footer strong {
-      color: #e5e8f0;
-      font-size: 10px;
-      letter-spacing: 2.6px;
-    }
-
-    @keyframes beyond-colors {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes float {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -10px; }
-    }
-
-    @keyframes platform-float {
-      0%, 100% { transform: rotate(-.6deg) translateY(0); }
-      50% { transform: rotate(.6deg) translateY(-7px); }
-    }
-
-    @keyframes glow-breathe {
-      0%, 100% { opacity: .62; scale: .96; }
-      50% { opacity: 1; scale: 1.05; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: .72; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes flow {
-      to { stroke-dashoffset: -1800; }
-    }
-
-    @media (max-width: 900px) {
-      .wrap { width: min(100% - 64px, 760px); }
-      .hero {
-        grid-template-columns: minmax(270px, .85fr) minmax(0, 1.15fr);
-        gap: 22px;
-      }
-      h1 { font-size: clamp(54px, 8vw, 76px); }
-      .description { font-size: 13px; }
-      .art-number { font-size: 8px; letter-spacing: 1.9px; }
-    }
-
-    @media (max-width: 680px) {
-      .wrap { width: calc(100% - 44px); }
-      .site-header { height: 72px; }
-      .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
-      .brand-name { font-size: 17px; }
-      .brand-name small { font-size: 8px; }
-      .nav-note { gap: 8px; font-size: 9px; }
-      main { padding-block: 34px 24px; }
-      .hero { grid-template-columns: 1fr; gap: 0; }
-      .copy { padding-top: 4px; }
-      .eyebrow { margin-bottom: 19px; }
-      h1 { font-size: clamp(60px, 14.8vw, 88px); }
-      h1 .second { margin-top: 6px; }
-      .description { max-width: 440px; margin-top: 17px; font-size: 13px; line-height: 2.15; }
-      .signature { margin-top: 22px; font-size: 9px; }
-      .art { width: min(116%, 620px); max-width: none; margin: -2px -8% -8px; }
-      .art-caption { right: 5%; bottom: 7%; padding: 9px 12px; font-size: 9px; }
-      .art-number { top: 7%; left: 6%; }
-      .site-footer { min-height: 52px; }
-      .footer { font-size: 8px; letter-spacing: 1.1px; }
-      .footer strong { font-size: 9px; letter-spacing: 1.8px; }
-    }
-
-    @media (max-width: 380px) {
-      .wrap { width: calc(100% - 36px); }
-      .nav-note { font-size: 8px; }
-      .art { width: 120%; margin-inline: -10%; }
-      .footer { gap: 10px; font-size: 7px; }
-      .footer strong { font-size: 8px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-    }
-  </style>
+@media(max-width:620px){
+header{flex-wrap:wrap;padding:12px 4%}
+.brand{font-size:17px}
+.logo{width:42px;height:42px;font-size:23px}
+.brand small{font-size:10px}
+nav{flex-wrap:wrap;justify-content:center;width:100%;order:3}
+.header-actions{margin-right:auto}
+.theme-btn{font-size:12px;padding:8px}
+.menu-toggle{font-size:22px;padding:5px 11px}
+.dropdown-menu{top:55px;width:250px}
+.hero{grid-template-columns:1fr;text-align:center;padding:45px 6%}
+.hero p{margin:0 auto 25px}
+.art{min-height:240px}
+.art-circle{width:230px;font-size:110px}
+.stats{width:94%;gap:8px}
+.stat{padding:14px 7px}
+.stat b{font-size:17px}
+.stat span{font-size:11px}
+section{padding:55px 5%}
+.cards,.about,.contact{grid-template-columns:1fr}
+.about-art{min-height:220px;font-size:80px}
+footer{justify-content:center;text-align:center}
+}
+</style>
 </head>
 
 <body>
-  <div class="page">
-    <header class="site-header">
-      <div class="wrap nav">
-        <a class="brand" href="#" aria-label="AREYAN">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-name">AREYAN<span>.</span><small>KABUL ONLINE MARKET</small></span>
-        </a>
-        <div class="nav-note"><span class="live-dot" aria-hidden="true"></span>بازار آنلاین کابل</div>
-      </div>
-    </header>
 
-    <main>
-      <div class="wrap hero">
-        <section class="copy" aria-labelledby="hero-title">
-          <div class="eyebrow">بازار آنلاین کابل</div>
-          <h1 id="hero-title"><span>AREYAN</span><span class="second">MARKET.</span></h1>
-          <p class="description">محصولات فروشگاه‌های کابل را یک‌جا ببینید، قیمت‌ها را مقایسه کنید و برای خرید مستقیماً با فروشندگان تماس بگیرید.</p>
-          <div class="signature">DISCOVER • COMPARE • CONNECT</div>
-        </section>
+<header>
 
-        <div class="art">
-          <div class="art-glow" aria-hidden="true"></div>
-          <div class="art-number" aria-hidden="true">AREYAN / KABUL MARKET — 001</div>
+<div class="menu-area">
+<button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
 
-          <svg viewBox="0 0 760 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="art-title art-desc">
-            <title id="art-title">هنر دیجیتال سه‌بعدی شیشه‌ای</title>
-            <desc id="art-desc">سکوی شیشه‌ای چندلایه با نورهای فیروزه‌ای، بنفش و طلایی و گوی‌های شناور.</desc>
-            <defs>
-              <linearGradient id="glassA" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#fff" stop-opacity=".58"/>
-                <stop offset=".35" stop-color="#8debe2" stop-opacity=".2"/>
-                <stop offset=".7" stop-color="#a99aff" stop-opacity=".14"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".035"/>
-              </linearGradient>
-              <linearGradient id="glassB" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#d5c5ff" stop-opacity=".52"/>
-                <stop offset=".5" stop-color="#a99aff" stop-opacity=".15"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".035"/>
-              </linearGradient>
-              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#fff0c8" stop-opacity=".78"/>
-                <stop offset=".5" stop-color="#eacb91" stop-opacity=".2"/>
-                <stop offset="1" stop-color="#eacb91" stop-opacity=".035"/>
-              </linearGradient>
-              <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#fff" stop-opacity=".9"/>
-                <stop offset=".5" stop-color="#79eee0" stop-opacity=".62"/>
-                <stop offset="1" stop-color="#a99aff" stop-opacity=".55"/>
-              </linearGradient>
-              <radialGradient id="orb" cx="30%" cy="25%">
-                <stop stop-color="#fff"/>
-                <stop offset=".13" stop-color="#b8fff5"/>
-                <stop offset=".4" stop-color="#55b9ba"/>
-                <stop offset=".75" stop-color="#254e70"/>
-                <stop offset="1" stop-color="#10162d"/>
-              </radialGradient>
-              <filter id="shadow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="16"/>
-              </filter>
-              <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3"/>
-              </filter>
-            </defs>
+<div class="dropdown-menu" id="dropdownMenu">
+<a href="#results">نتایج امتحانات</a>
+<a href="#biology">امتحانات بیولوژی</a>
+<a href="#pashto">امتحانات پشتو</a>
+<a href="#history">امتحانات تاریخ</a>
+<a href="#geography">امتحانات جغرافیه</a>
+<a href="#education">امتحانات تعلیم و تربیه اسلامی</a>
+<a href="#tafsir">امتحانات تفسیر شریف</a>
+<a href="#geology">امتحانات جیولوژی</a>
+</div>
+</div>
 
-            <ellipse cx="375" cy="350" rx="250" ry="170" fill="#6878ff" opacity=".075" filter="url(#shadow)"/>
+<a class="brand" href="#home">
+<div class="logo">🎓</div>
+<div>کانون علم<small>مرکز آموزشی و علوم ساینسی</small></div>
+</a>
 
-            <path class="ribbon" d="M-40 230 C100 80 180 150 250 300 S440 500 590 330 S720 150 810 230" stroke="#70e8dd" stroke-width="3" opacity=".58" filter="url(#glow)"/>
-            <path class="ribbon" d="M-30 400 C110 540 200 480 290 350 S470 100 600 220 S720 480 810 400" stroke="#ad91ff" stroke-width="4" opacity=".54" filter="url(#glow)"/>
-            <path class="ribbon" d="M40 560 C160 430 220 570 360 530 S560 390 720 540" stroke="#eacb91" stroke-width="2.5" opacity=".56"/>
+<nav>
+<a href="#home">صفحه اصلی</a>
+<a href="#courses">کورس‌ها</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس با ما</a>
+</nav>
 
-            <path d="M-20 170 C80 60 145 100 170 210 C200 350 105 405 40 350 C-5 310 35 260 75 280 C120 300 110 360 65 390"
-              fill="none" stroke="url(#glassA)" stroke-width="45" opacity=".22" filter="url(#soft)"/>
-            <path d="M-20 170 C80 60 145 100 170 210 C200 350 105 405 40 350 C-5 310 35 260 75 280 C120 300 110 360 65 390"
-              fill="none" stroke="#a9fff4" stroke-width="1.5" opacity=".52"/>
-            <path d="M600 -20 C530 100 560 160 680 200 C790 240 800 330 700 370"
-              fill="none" stroke="#d6a8ff" stroke-width="38" opacity=".14" filter="url(#soft)"/>
-            <path d="M600 -20 C530 100 560 160 680 200 C790 240 800 330 700 370"
-              fill="none" stroke="#e5caff" stroke-width="1.5" opacity=".48"/>
+<div class="header-actions">
+<button class="theme-btn" id="themeToggle">
+<span id="themeIcon">🌙</span>
+<span id="themeText">حالت تاریک</span>
+</button>
+</div>
 
-            <g class="glass-shape slow">
-              <path d="M500 145 L585 105 L660 145 L575 190 Z" fill="url(#gold)" stroke="#fff0cf" stroke-opacity=".68"/>
-              <path d="M500 145 L575 190 L575 210 L500 165 Z" fill="#eacb91" fill-opacity=".1" stroke="#fff0cf" stroke-opacity=".25"/>
-              <path d="M575 190 L660 145 L660 165 L575 210 Z" fill="#eacb91" fill-opacity=".17" stroke="#fff0cf" stroke-opacity=".34"/>
-            </g>
-            <g class="glass-shape fast">
-              <path d="M115 280 L205 230 L285 275 L195 325 Z" fill="url(#glassA)" stroke="#b8fff5" stroke-opacity=".7"/>
-              <path d="M115 280 L195 325 L195 343 L115 298 Z" fill="#68d8d0" fill-opacity=".13" stroke="#b8fff5" stroke-opacity=".3"/>
-              <path d="M195 325 L285 275 L285 294 L195 343 Z" fill="#7c9eff" fill-opacity=".13" stroke="#b8fff5" stroke-opacity=".34"/>
-            </g>
-            <g class="glass-shape slow">
-              <path d="M540 405 L605 370 L670 405 L605 442 Z" fill="url(#glassB)" stroke="#d7c9ff" stroke-opacity=".72"/>
-              <path d="M540 405 L605 442 L605 460 L540 423 Z" fill="#a99aff" fill-opacity=".12"/>
-              <path d="M605 442 L670 405 L670 423 L605 460 Z" fill="#a99aff" fill-opacity=".17"/>
-            </g>
+</header>
 
-            <ellipse cx="385" cy="390" rx="245" ry="115" fill="#020611" opacity=".72" filter="url(#shadow)"/>
+<main>
 
-            <g class="platform">
-              <path d="M135 345 L370 220 L630 355 L390 495 Z" fill="#111c36" fill-opacity=".68" stroke="#d7d9ff" stroke-opacity=".58" stroke-width="2"/>
-              <path d="M135 345 L390 495 L390 526 L135 376 Z" fill="#6a8dba" fill-opacity=".14" stroke="#8fece6" stroke-opacity=".4"/>
-              <path d="M390 495 L630 355 L630 385 L390 526 Z" fill="#a78bfa" fill-opacity=".15" stroke="#b9aaff" stroke-opacity=".48"/>
-              <path d="M155 345 L370 235 L610 358 L390 480 Z" fill="url(#glassA)" stroke="url(#edge)" stroke-width="2"/>
-              <path d="M180 347 L371 250 L580 359 L390 465 Z" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".3"/>
-              <path d="M235 350 L370 280 L520 358 L390 430 Z" fill="#8cebe5" fill-opacity=".07" stroke="#9df4ee" stroke-opacity=".34"/>
-              <path d="M290 350 L370 310 L460 357 L390 399 Z" fill="#b9a7ff" fill-opacity=".11" stroke="#c9bdff" stroke-opacity=".5"/>
-              <path d="M335 350 L370 331 L415 355 L390 372 Z" fill="#e9c8ff" fill-opacity=".26" stroke="#fff" stroke-opacity=".7"/>
-              <path d="M155 345 L370 235 L610 358" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
-            </g>
+<div class="hero" id="home">
+<div>
+<div class="eyebrow">✦ دانش، مهارت و آینده‌ای روشن ✦</div>
+<h1>مرکز آموزشی و علوم ساینسی <span>کانون علم</span></h1>
+<p>با آموزش معیاری، استادان دلسوز و محیط علمی مناسب، برای رسیدن به موفقیت و ساختن آینده‌ای بهتر قدم بردارید.</p>
+<a class="btn" href="#courses">دیدن کورس‌ها ←</a>
+<a class="btn" style="background:transparent;color:white;border:1px solid #ffffff66" href="#about">درباره مرکز</a>
+</div>
+<div class="art"><div class="art-circle">🎓📚</div></div>
+</div>
 
-            <g class="glass-shape">
-              <rect x="390" y="350" width="74" height="19" rx="9" fill="#e8b8f7" fill-opacity=".55" transform="rotate(28 390 350)" filter="url(#glow)"/>
-              <rect x="390" y="350" width="74" height="19" rx="9" fill="#e8b8f7" fill-opacity=".58" transform="rotate(28 390 350)"/>
-            </g>
+<div class="stats">
+<div class="stat"><b>آموزش معیاری</b><span>با روش‌های نوین</span></div>
+<div class="stat"><b>علوم ساینسی</b><span>درس‌های مفهومی</span></div>
+<div class="stat"><b>آینده روشن</b><span>با دانش و تلاش</span></div>
+</div>
 
-            <circle cx="285" cy="342" r="8" fill="#f0d5a2" opacity=".84" filter="url(#glow)"/>
-            <circle cx="285" cy="342" r="3" fill="#fff5d9"/>
-            <circle cx="490" cy="385" r="5" fill="#8af3e8" filter="url(#glow)"/>
+<section id="courses">
+<div class="head">
+<div class="eyebrow" style="color:var(--blue)">برنامه‌های آموزشی</div>
+<h2>کورس‌های ما</h2>
+<p>آموزش در رشته‌های مختلف مطابق نیاز و هدف شما</p>
+</div>
+<div class="cards">
+<div class="card"><div class="icon">🧮</div><h3>ریاضیات</h3><p>آموزش مفاهیم ریاضی، حل تمرین و آمادگی امتحانات.</p></div>
+<div class="card"><div class="icon">⚛️</div><h3>فزیک</h3><p>درک اصول فزیک با تشریح ساده و مثال‌های روشن.</p></div>
+<div class="card"><div class="icon">🧪</div><h3>کیمیا</h3><p>آموزش نظریه‌ها، تعاملات و حل مسائل کیمیاوی.</p></div>
+<div class="card"><div class="icon">💻</div><h3>علوم کمپیوتر</h3><p>آشنایی با کمپیوتر و مهارت‌های دیجیتالی.</p></div>
+</div>
+</section>
 
-            <g class="glass-shape fast">
-              <circle cx="220" cy="170" r="35" fill="url(#orb)" stroke="#b7fff5" stroke-opacity=".62"/>
-              <ellipse cx="207" cy="156" rx="10" ry="5" fill="#fff" opacity=".52" filter="url(#soft)"/>
-            </g>
-            <g class="glass-shape slow">
-              <circle cx="620" cy="270" r="23" fill="url(#orb)" stroke="#e5d4ff" stroke-opacity=".62"/>
-            </g>
+<section class="about" id="about">
+<div class="about-art">📖🔭</div>
+<div>
+<div class="eyebrow" style="color:var(--blue)">درباره مرکز ما</div>
+<h2>راه موفقیت از آموزش آغاز می‌شود</h2>
+<p>کانون علم با هدف تقویت دانش، رشد مهارت‌ها و آماده‌سازی شاگردان برای مراحل بعدی تحصیل ایجاد شده است. ما باور داریم که آموزش خوب می‌تواند فرصت‌های تازه بسازد.</p>
+<ul>
+<li>محیط آموزشی مناسب و منظم</li>
+<li>توجه به فهم عمیق مطالب</li>
+<li>تمرین و آمادگی برای امتحانات</li>
+<li>تشویق شاگردان به پیشرفت و موفقیت</li>
+</ul>
+</div>
+</section>
 
-            <path d="M65 470 C200 390 250 535 390 530 S590 445 730 500" fill="none" stroke="#eacb91" stroke-width="2" opacity=".6" filter="url(#glow)"/>
-            <path d="M80 490 C200 410 260 550 400 540" fill="none" stroke="#fff0cf" stroke-width="1" opacity=".44"/>
+<section id="contact">
+<div class="head">
+<div class="eyebrow" style="color:var(--blue)">با ما در تماس شوید</div>
+<h2>تماس با مرکز</h2>
+<p>برای معلومات و ثبت‌نام با ما تماس بگیرید.</p>
+</div>
+<div class="contact">
+<div class="contact-card">
+<span>📞</span><h3>شماره تماس</h3>
+<p><a href="tel:+93781140924" dir="ltr">0093781140924</a></p>
+</div>
+<div class="contact-card">
+<span>💬</span><h3>واتساپ</h3>
+<p><a href="https://wa.me/93781140924" target="_blank" rel="noopener">0093781140924 — پیام در واتساپ</a></p>
+</div>
+<div class="contact-card">
+<span>📍</span><h3>آدرس مرکز</h3>
+<p>مکرویان، چهار تعمیر، گالری</p>
+</div>
+</div>
+</section>
 
-            <g fill="#fff">
-              <circle cx="340" cy="180" r="2" opacity=".72"/>
-              <circle cx="465" cy="135" r="2.5" opacity=".72"/>
-              <circle cx="100" cy="420" r="2" opacity=".62"/>
-              <circle cx="690" cy="330" r="2" opacity=".78"/>
-              <circle cx="525" cy="510" r="1.8" opacity=".64"/>
-              <circle cx="300" cy="520" r="2" opacity=".7"/>
-            </g>
-          </svg>
+</main>
 
-          <div class="art-caption"><span aria-hidden="true">✦</span> بازار آنلاین کابل</div>
-        </div>
-      </div>
-    </main>
+<footer>
+<div>
+<b>کانون علم | مرکز آموزشی و علوم ساینسی</b><br>
+دانش امروز، موفقیت فردا
+</div>
+<div>
+📍 مکرویان، چهار تعمیر، گالری<br>
+☎️ <a href="tel:+93781140924" dir="ltr">0093781140924</a><br>
+💬 واتساپ: همین شماره<br>
+© 2026 تمامی حقوق محفوظ است.
+</div>
+</footer>
 
-    <footer class="site-footer">
-      <div class="wrap footer">
-        <strong>AREYAN.</strong>
-        <span>© 2026 — ALL RIGHTS RESERVED</span>
-      </div>
-    </footer>
-  </div>
+<script>
+const toggle = document.getElementById("themeToggle");
+const icon = document.getElementById("themeIcon");
+const text = document.getElementById("themeText");
+
+function setTheme(theme){
+document.body.classList.toggle("dark",theme==="dark");
+icon.textContent = theme==="dark" ? "☀️" : "🌙";
+text.textContent = theme==="dark" ? "حالت روشن" : "حالت تاریک";
+localStorage.setItem("kanon-theme",theme);
+}
+
+const savedTheme = localStorage.getItem("kanon-theme");
+setTheme(savedTheme || "light");
+
+toggle.addEventListener("click",()=>{
+const isDark = document.body.classList.contains("dark");
+setTheme(isDark ? "light" : "dark");
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const dropdownMenu = document.getElementById("dropdownMenu");
+
+menuToggle.addEventListener("click",()=>{
+dropdownMenu.classList.toggle("show");
+});
+
+document.addEventListener("click",(e)=>{
+if(!menuToggle.contains(e.target)&&!dropdownMenu.contains(e.target)){
+dropdownMenu.classList.remove("show");
+}
+});
+
+dropdownMenu.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+dropdownMenu.classList.remove("show");
+});
+});
+</script>
+
 </body>
 </html>
