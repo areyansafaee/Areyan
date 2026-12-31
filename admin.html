@@ -1,1 +1,516 @@
 
+
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت | کانون علم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f3f6fc;
+  --card:#fff;
+  --text:#17243b;
+  --muted:#758198;
+  --primary:#2457d6;
+  --border:#e6ebf3;
+  --green:#159568;
+  --red:#d94a58;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:var(--card);width:100%;max-width:420px;padding:32px;border-radius:22px;box-shadow:0 15px 50px #17243b12}
+.logo{width:58px;height:58px;background:#e9efff;color:var(--primary);display:grid;place-items:center;border-radius:17px;font-size:25px;font-weight:800;margin-bottom:18px}
+h1,h2,h3,p{margin-top:0}
+.login-card h1{font-size:23px;margin-bottom:7px}
+.muted{color:var(--muted);font-size:13px}
+.field{margin:17px 0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary)}
+.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--primary);color:#fff;font-weight:700}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.full{width:100%}
+.btn.secondary{background:#edf2ff;color:var(--primary)}
+.btn.danger{background:#fff0f0;color:var(--red)}
+#app{min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand-icon{width:42px;height:42px;border-radius:13px;background:#e9efff;color:var(--primary);display:grid;place-items:center}
+.topbar small{display:block;color:var(--muted);font-weight:400}
+.container{max-width:1100px;margin:auto;padding:28px 20px}
+.welcome{margin-bottom:24px}
+.welcome h1{font-size:25px;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.stat,.panel{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:20px}
+.stat span{font-size:13px;color:var(--muted)}
+.stat strong{display:block;font-size:28px;margin-top:7px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--border);background:#fff;color:var(--muted);padding:10px 17px;border-radius:10px}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.panel h2{font-size:19px;margin-bottom:5px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.table-wrap{overflow:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:right;padding:13px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-weight:700;background:#f8faff}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.notice{padding:12px 14px;background:#f0f5ff;color:#3159a8;border-radius:10px;font-size:13px;line-height:1.9;margin:15px 0}
+.message{padding:12px;border-radius:10px;margin:12px 0;font-size:13px;display:none}
+.message.error{display:block;background:#fff0f0;color:var(--red)}
+.message.success{display:block;background:#eafaf3;color:#14764f}
+.filebox{border:1px dashed #b8c7e5;border-radius:13px;padding:20px;background:#f9fbff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:650px){
+ .stats{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .container{padding:20px 13px}
+ .topbar{padding:12px}
+ .welcome h1{font-size:21px}
+ .stat{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<section class="login-wrap" id="loginView">
+  <div class="login-card">
+    <div class="logo">ع</div>
+    <h1>پنل مدیریت کانون علم</h1>
+    <p class="muted">برای ورود، ایمیل و رمز مدیر را وارد کنید.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>ایمیل مدیر</label>
+        <input id="email" type="email" required placeholder="ایمیل حساب مدیر">
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input id="password" type="password" required placeholder="رمز عبور">
+      </div>
+      <div id="loginMessage" class="message"></div>
+      <button class="btn full" id="loginButton">ورود به پنل مدیریت</button>
+    </form>
+    <p class="muted" style="margin-top:20px;text-align:center">کانون علم | مرکز آموزشی و علوم ساینسی</p>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">ع</div>
+      <div>کانون علم<small>پنل مدیریت</small></div>
+    </div>
+    <button class="btn danger" id="logoutButton">خروج</button>
+  </header>
+
+  <main class="container">
+    <div class="welcome">
+      <h1>خوش آمدید، مدیر عزیز!</h1>
+      <p class="muted">مدیریت شاگردان، امتحانات و نتایج در یک‌جا.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>تعداد شاگردان</span><strong id="studentCount">۰</strong></div>
+      <div class="stat"><span>تعداد امتحانات</span><strong id="examCount">۰</strong></div>
+      <div class="stat"><span>وضعیت سیستم</span><strong style="font-size:19px;color:var(--green)">فعال</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="students">شاگردان</button>
+      <button class="tab" data-tab="exams">امتحانات</button>
+      <button class="tab" data-tab="results">ثبت نتایج</button>
+    </div>
+
+    <section class="panel" id="studentsSection">
+      <div class="panel-head">
+        <div><h2>مدیریت شاگردان</h2><p class="muted">ثبت شاگرد جدید و مشاهده فهرست شاگردان</p></div>
+        <button class="btn secondary" id="refreshStudents">تازه‌سازی</button>
+      </div>
+      <form id="studentForm">
+        <div class="grid">
+          <div class="field">
+            <label>نام مکمل شاگرد</label>
+            <input id="studentName" required maxlength="150" placeholder="مثلاً احمد محمدی">
+          </div>
+          <div class="field">
+            <label>کُد شاگردی (فقط عدد)</label>
+            <input id="studentCode" required inputmode="numeric" maxlength="30" placeholder="مثلاً 1025">
+          </div>
+        </div>
+        <button class="btn" id="addStudentButton">ثبت شاگرد</button>
+      </form>
+      <div id="studentMessage" class="message"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>نام شاگرد</th><th>کُد شاگردی</th><th>تاریخ ثبت</th></tr></thead>
+          <tbody id="studentsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="examsSection">
+      <div class="panel-head">
+        <div><h2>مدیریت امتحانات</h2><p class="muted">ایجاد امتحان جدید</p></div>
+        <button class="btn secondary" id="refreshExams">تازه‌سازی</button>
+      </div>
+      <form id="examForm">
+        <div class="grid">
+          <div class="field">
+            <label>نام امتحان</label>
+            <input id="examTitle" required placeholder="مثلاً امتحان هفته اول">
+          </div>
+          <div class="field">
+            <label>مضمون</label>
+            <select id="examSubject" required>
+              <option value="">انتخاب مضمون</option>
+              <option>بیولوژی</option>
+              <option>پشتو</option>
+              <option>تاریخ</option>
+              <option>جغرافیه</option>
+              <option>تعلیم و تربیه</option>
+              <option>اسلامی</option>
+              <option>تفسیر شریف</option>
+              <option>جیولوژی</option>
+              <option>ریاضیات</option>
+              <option>فزیک</option>
+              <option>کیمیا</option>
+              <option>سایر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>تاریخ امتحان</label>
+            <input id="examDate" type="date" required>
+          </div>
+        </div>
+        <button class="btn" id="addExamButton">ایجاد امتحان</button>
+      </form>
+      <div id="examMessage" class="message"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>نام امتحان</th><th>مضمون</th><th>تاریخ</th></tr></thead>
+          <tbody id="examsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="resultsSection">
+      <h2>واردکردن نتایج امتحان</h2>
+      <p class="muted">نمرات شاگردان را با یک فایل CSV وارد کنید.</p>
+      <div class="notice">
+        برای ثبت نمرات، اول شاگردان و امتحان را ایجاد کنید.
+        سپس فایل CSV را از Google Sheets دریافت کنید.
+      </div>
+      <div class="field">
+        <label>انتخاب امتحان</label>
+        <select id="resultExam">
+          <option value="">انتخاب امتحان</option>
+        </select>
+      </div>
+      <div class="filebox">
+        <label>انتخاب فایل CSV</label>
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <p class="muted">ساختار فایل باید سه ستون با نام‌های انگلیسی زیر داشته باشد:</p>
+        <code>student_code,score,max_score</code>
+      </div>
+      <div class="notice">
+        مثال: اگر نمره شاگرد ۸۵ از ۱۰۰ باشد، در ستون score عدد 85 و در ستون max_score عدد 100 بنویسید.
+        کُد شاگرد باید قبلاً در سیستم ثبت شده باشد.
+      </div>
+      <div id="importMessage" class="message"></div>
+      <button class="btn" id="importButton">واردکردن نتایج</button>
+    </section>
+  </main>
+  <footer>کانون علم | سیستم مدیریت نتایج امتحانات</footer>
+</section>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = "https://pqkaddduaevquvdmnefr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_48ZHKRFQcoqm5-bXC9O3Ig_XVlUFvjj";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+function showMessage(id, text, type="success") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "message " + type;
+}
+
+function clearMessage(id) {
+  $(id).className = "message";
+  $(id).textContent = "";
+}
+
+async function adminAction(action, extra={}) {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const token = sessionData.session?.access_token;
+  if (!token) throw new Error("لطفاً دوباره وارد حساب مدیر شوید.");
+
+  const { data, error } = await supabase.functions.invoke("admin-api", {
+    body: { action, ...extra }
+  });
+
+  if (error) {
+    let message = error.message || "ارتباط با سرور ناکام شد.";
+    try {
+      const details = await error.context?.json();
+      if (details?.error) message = details.error;
+    } catch {}
+    throw new Error(message);
+  }
+
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
+
+function faNumber(n) {
+  return Number(n).toLocaleString("fa-AF");
+}
+
+async function loadStudents() {
+  $("studentsTable").innerHTML = '<tr><td colspan="3" class="empty">در حال دریافت...</td></tr>';
+  const data = await adminAction("list_students");
+  $("studentCount").textContent = faNumber(data.students.length);
+
+  if (!data.students.length) {
+    $("studentsTable").innerHTML = '<tr><td colspan="3" class="empty">هنوز شاگردی ثبت نشده است.</td></tr>';
+    return;
+  }
+
+  $("studentsTable").innerHTML = data.students.map(s => `
+    <tr>
+      <td>${escapeHTML(s.full_name)}</td>
+      <td>${escapeHTML(s.student_code)}</td>
+      <td>${s.created_at ? new Date(s.created_at).toLocaleDateString("fa-AF") : "—"}</td>
+    </tr>
+  `).join("");
+}
+
+async function loadExams() {
+  $("examsTable").innerHTML = '<tr><td colspan="3" class="empty">در حال دریافت...</td></tr>';
+  const data = await adminAction("list_exams");
+  $("examCount").textContent = faNumber(data.exams.length);
+
+  if (!data.exams.length) {
+    $("examsTable").innerHTML = '<tr><td colspan="3" class="empty">هنوز امتحانی ثبت نشده است.</td></tr>';
+  } else {
+    $("examsTable").innerHTML = data.exams.map(e => `
+      <tr>
+        <td>${escapeHTML(e.title)}</td>
+        <td>${escapeHTML(e.subject)}</td>
+        <td>${escapeHTML(e.exam_date || "")}</td>
+      </tr>
+    `).join("");
+  }
+
+  $("resultExam").innerHTML = '<option value="">انتخاب امتحان</option>' +
+    data.exams.map(e => `<option value="${escapeHTML(e.id)}">${escapeHTML(e.title)} - ${escapeHTML(e.subject)}</option>`).join("");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function refreshAll() {
+  try {
+    await Promise.all([loadStudents(), loadExams()]);
+  } catch (error) {
+    showMessage("loginMessage", error.message, "error");
+  }
+}
+
+function showApp() {
+  $("loginView").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  refreshAll();
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = $("loginButton");
+  button.disabled = true;
+  button.textContent = "در حال ورود...";
+  clearMessage("loginMessage");
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  button.disabled = false;
+  button.textContent = "ورود به پنل مدیریت";
+
+  if (error) {
+    showMessage("loginMessage", "ورود ناکام شد. ایمیل و رمز را بررسی کنید.", "error");
+    return;
+  }
+
+  showApp();
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  $("app").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  $("password").value = "";
+});
+
+$("studentForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = $("addStudentButton");
+  button.disabled = true;
+  clearMessage("studentMessage");
+
+  try {
+    await adminAction("add_student", {
+      full_name: $("studentName").value.trim(),
+      student_code: $("studentCode").value.trim()
+    });
+    $("studentForm").reset();
+    showMessage("studentMessage", "شاگرد با موفقیت ثبت شد.");
+    await loadStudents();
+  } catch (error) {
+    showMessage("studentMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("examForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = $("addExamButton");
+  button.disabled = true;
+  clearMessage("examMessage");
+
+  try {
+    await adminAction("create_exam", {
+      title: $("examTitle").value.trim(),
+      subject: $("examSubject").value,
+      exam_date: $("examDate").value
+    });
+    $("examForm").reset();
+    showMessage("examMessage", "امتحان جدید ایجاد شد.");
+    await loadExams();
+  } catch (error) {
+    showMessage("examMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("refreshStudents").addEventListener("click", () => loadStudents().catch(e => showMessage("studentMessage",e.message,"error")));
+$("refreshExams").addEventListener("click", () => loadExams().catch(e => showMessage("examMessage",e.message,"error")));
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    ["students","exams","results"].forEach(name => {
+      $(name + "Section").classList.toggle("hidden", button.dataset.tab !== name);
+    });
+  });
+});
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i+1] === '"') {
+        field += '"'; i++;
+      } else if (c === '"') {
+        quoted = false;
+      } else {
+        field += c;
+      }
+    } else {
+      if (c === '"') quoted = true;
+      else if (c === ",") {
+        row.push(field); field = "";
+      } else if (c === "\n") {
+        row.push(field); rows.push(row); row=[]; field="";
+      } else if (c !== "\r") {
+        field += c;
+      }
+    }
+  }
+  row.push(field);
+  rows.push(row);
+  return rows.filter(r => r.some(v => v.trim() !== ""));
+}
+
+$("importButton").addEventListener("click", async () => {
+  clearMessage("importMessage");
+  const file = $("csvFile").files[0];
+  const examId = $("resultExam").value;
+  const button = $("importButton");
+
+  if (!examId) return showMessage("importMessage","اول امتحان را انتخاب کنید.","error");
+  if (!file) return showMessage("importMessage","لطفاً فایل CSV را انتخاب کنید.","error");
+
+  button.disabled = true;
+  button.textContent = "در حال واردکردن...";
+
+  try {
+    const content = await file.text();
+    const csv = parseCSV(content);
+
+    if (csv.length < 2) throw new Error("فایل خالی است یا معلومات کافی ندارد.");
+
+    const headers = csv[0].map(h => h.trim().replace(/^\uFEFF/,"").toLowerCase());
+    const codeIndex = headers.indexOf("student_code");
+    const scoreIndex = headers.indexOf("score");
+    const maxIndex = headers.indexOf("max_score");
+
+    if ([codeIndex,scoreIndex,maxIndex].includes(-1)) {
+      throw new Error("سرستون‌ها باید دقیقاً student_code، score و max_score باشند.");
+    }
+
+    const rows = csv.slice(1).map(r => ({
+      student_code: (r[codeIndex] || "").trim(),
+      score: Number((r[scoreIndex] || "").trim()),
+      max_score: Number((r[maxIndex] || "").trim())
+    }));
+
+    if (!rows.length) throw new Error("هیچ نتیجه‌ای در فایل وجود ندارد.");
+
+    const result = await adminAction("import_results", {
+      exam_id: examId,
+      rows
+    });
+
+    showMessage("importMessage", `${faNumber(result.imported)} نتیجه با موفقیت وارد شد.`);
+    $("csvFile").value = "";
+  } catch (error) {
+    showMessage("importMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "واردکردن نتایج";
+  }
+});
+
+const { data: initialSession } = await supabase.auth.getSession();
+if (initialSession.session) showApp();
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (!session) {
+    $("app").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+  }
+});
+</script>
+</body>
+</html>
