@@ -206,16 +206,29 @@ section{padding:55px 5%}
 .about-art{min-height:220px;font-size:80px}
 footer{justify-content:center;text-align:center}
 }
+
+.results-wrap{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.results-form{display:flex;gap:12px;margin-top:20px}
+.results-form input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;outline:none}
+.results-form input:focus{border-color:var(--blue)}
+.results-message{margin-top:16px;font-weight:700;color:var(--muted)}
+.results-message.error{color:#dc3545}
+.student-result{margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--bg)}
+.student-result h3{color:var(--heading);margin-bottom:12px}
+.result-item{padding:14px 0;border-top:1px solid var(--border)}
+.result-item:first-of-type{border-top:0}
+.result-item strong{color:var(--heading)}
+.result-meta{color:var(--muted);font-size:13px}
+.result-score{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:9px;background:var(--check-bg);color:var(--check);font-weight:900}
+@media(max-width:620px){.results-wrap{padding:18px}.results-form{flex-direction:column}.results-form .btn{width:100%}}
 </style>
 </head>
 
 <body>
 
 <header>
-
 <div class="menu-area">
 <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-
 <div class="dropdown-menu" id="dropdownMenu">
 <a href="#results">نتایج امتحانات</a>
 <a href="#biology">امتحانات بیولوژی</a>
@@ -246,7 +259,6 @@ footer{justify-content:center;text-align:center}
 <span id="themeText">حالت تاریک</span>
 </button>
 </div>
-
 </header>
 
 <main>
@@ -294,6 +306,22 @@ footer{justify-content:center;text-align:center}
 <li>تمرین و آمادگی برای امتحانات</li>
 <li>تشویق شاگردان به پیشرفت و موفقیت</li>
 </ul>
+</div>
+</section>
+
+<section id="results">
+<div class="head">
+<div class="eyebrow" style="color:var(--blue)">بخش شاگردان</div>
+<h2>نتایج امتحانات</h2>
+<p>برای دیدن نتایج خود، کود شاگردی‌تان را وارد کنید.</p>
+</div>
+<div class="results-wrap">
+<form class="results-form" id="resultsForm">
+<input id="studentCode" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="کود شاگردی خود را وارد کنید" aria-label="کود شاگردی" required>
+<button class="btn" id="resultsButton" type="submit">نمایش نتایج</button>
+</form>
+<div id="resultsMessage" class="results-message" role="status" aria-live="polite"></div>
+<div id="resultsOutput"></div>
 </div>
 </section>
 
@@ -371,6 +399,100 @@ dropdownMenu.querySelectorAll("a").forEach(link=>{
 link.addEventListener("click",()=>{
 dropdownMenu.classList.remove("show");
 });
+});
+
+// اتصال بخش نتایج به دیتابیس
+const resultsForm = document.getElementById("resultsForm");
+const studentCodeInput = document.getElementById("studentCode");
+const resultsButton = document.getElementById("resultsButton");
+const resultsMessage = document.getElementById("resultsMessage");
+const resultsOutput = document.getElementById("resultsOutput");
+
+const SUPABASE_URL = "https://pqkaddduaevquvdmnefr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_48ZHKRFQcoqm5-bXC9O3Ig_XVlUFvjj";
+
+resultsForm.addEventListener("submit", async (event) => {
+event.preventDefault();
+
+const studentCode = studentCodeInput.value.trim();
+resultsOutput.replaceChildren();
+resultsMessage.className = "results-message";
+
+if (!/^[0-9]{1,30}$/.test(studentCode)) {
+resultsMessage.textContent = "لطفاً کود شاگردی را فقط با ارقام وارد کنید.";
+resultsMessage.classList.add("error");
+return;
+}
+
+resultsButton.disabled = true;
+resultsButton.textContent = "لطفاً منتظر بمانید...";
+resultsMessage.textContent = "در حال جستجوی نتایج شما...";
+
+try {
+const response = await fetch(`${SUPABASE_URL}/functions/v1/student-results`, {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+"apikey": SUPABASE_PUBLISHABLE_KEY
+},
+body: JSON.stringify({ student_code: studentCode })
+});
+
+const data = await response.json();
+
+if (!response.ok) {
+throw new Error(data.error || "دریافت نتایج ناکام شد. دوباره کوشش کنید.");
+}
+
+resultsMessage.textContent = "";
+
+const studentBox = document.createElement("div");
+studentBox.className = "student-result";
+
+const studentTitle = document.createElement("h3");
+studentTitle.textContent = `نام شاگرد: ${data.student || "نام ثبت نشده"}`;
+studentBox.appendChild(studentTitle);
+
+if (!Array.isArray(data.results) || data.results.length === 0) {
+const empty = document.createElement("p");
+empty.textContent = "تا هنوز برای این شاگرد نتیجه‌ای ثبت نشده است.";
+studentBox.appendChild(empty);
+} else {
+data.results.forEach((item) => {
+const resultItem = document.createElement("div");
+resultItem.className = "result-item";
+
+const exam = item.exams || {};
+const examTitle = document.createElement("strong");
+examTitle.textContent = exam.title || "امتحان";
+resultItem.appendChild(examTitle);
+
+const meta = document.createElement("div");
+meta.className = "result-meta";
+meta.textContent = [
+exam.subject ? `مضمون: ${exam.subject}` : "",
+exam.exam_date ? `تاریخ: ${exam.exam_date}` : ""
+].filter(Boolean).join(" | ");
+resultItem.appendChild(meta);
+
+const score = document.createElement("div");
+score.className = "result-score";
+score.textContent = `نمره: ${item.score} از ${item.max_score}`;
+resultItem.appendChild(score);
+
+studentBox.appendChild(resultItem);
+});
+}
+
+resultsOutput.appendChild(studentBox);
+
+} catch (error) {
+resultsMessage.textContent = error.message || "در ارتباط با سرور مشکل به‌وجود آمد.";
+resultsMessage.classList.add("error");
+} finally {
+resultsButton.disabled = false;
+resultsButton.textContent = "نمایش نتایج";
+}
 });
 </script>
 
