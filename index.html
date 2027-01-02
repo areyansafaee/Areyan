@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="fa-AF" dir="rtl">
 <head>
@@ -314,11 +313,11 @@ footer{justify-content:center;text-align:center}
 <div class="head">
 <div class="eyebrow" style="color:var(--blue)">بخش شاگردان</div>
 <h2>نتایج امتحانات</h2>
-<p>برای دیدن نتایج خود، کود شاگردی‌تان را وارد کنید.</p>
+<p>برای دیدن نتایج خود، کود یا نام شاگردی‌تان را وارد کنید.</p>
 </div>
 <div class="results-wrap">
 <form class="results-form" id="resultsForm">
-<input id="studentCode" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="کود شاگردی خود را وارد کنید" aria-label="کود شاگردی" required>
+<input id="studentCode" type="text" autocomplete="off" maxlength="100" placeholder="کود یا نام شاگرد را وارد کنید" aria-label="کود یا نام شاگرد" required>
 <button class="btn" id="resultsButton" type="submit">نمایش نتایج</button>
 </form>
 <div id="resultsMessage" class="results-message" role="status" aria-live="polite"></div>
@@ -415,12 +414,12 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_48ZHKRFQcoqm5-bXC9O3Ig_XVlUFvjj
 resultsForm.addEventListener("submit", async (event) => {
 event.preventDefault();
 
-const studentCode = studentCodeInput.value.trim();
+const lookup = studentCodeInput.value.trim();
 resultsOutput.replaceChildren();
 resultsMessage.className = "results-message";
 
-if (!/^[0-9]{1,30}$/.test(studentCode)) {
-resultsMessage.textContent = "لطفاً کود شاگردی را فقط با ارقام وارد کنید.";
+if (!lookup) {
+resultsMessage.textContent = "لطفاً کود یا نام شاگرد را وارد کنید.";
 resultsMessage.classList.add("error");
 return;
 }
@@ -436,7 +435,7 @@ headers: {
 "Content-Type": "application/json",
 "apikey": SUPABASE_PUBLISHABLE_KEY
 },
-body: JSON.stringify({ student_code: studentCode })
+body: JSON.stringify({ lookup: lookup })
 });
 
 const data = await response.json();
