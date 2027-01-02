@@ -7,198 +7,386 @@
 <title>پنل مدیریت | کانون علم</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fc;--text:#17243b;--muted:#758198;--primary:#2457d6;--border:#e6ebf3;--green:#159568;--red:#d94a58}
+:root{
+ --bg:#f3f5fa;--white:#fff;--navy:#101a32;--navy2:#192744;
+ --gold:#d6b36a;--gold-light:#f7efd9;--text:#17243b;
+ --muted:#8490a5;--border:#e8ebf2;--blue:#4169df;
+ --green:#159568;--red:#d94a58;--shadow:0 12px 35px #17243b0b;
+}
 *{box-sizing:border-box}
 body{margin:0;font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{background:#fff;width:100%;max-width:420px;padding:32px;border-radius:22px;box-shadow:0 15px 50px #17243b12}
-.logo{width:58px;height:58px;background:#e9efff;color:var(--primary);display:grid;place-items:center;border-radius:17px;font-size:25px;font-weight:800;margin-bottom:18px}
 h1,h2,h3,p{margin-top:0}
-.login-card h1{font-size:23px;margin-bottom:7px}
 .muted{color:var(--muted);font-size:13px}
 .field{margin:17px 0}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-input,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--text);outline:none}
-input:focus,select:focus{border-color:var(--primary)}
-.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--primary);color:#fff;font-weight:700}
-.btn:disabled{opacity:.55;cursor:not-allowed}
+input,select{
+ width:100%;padding:13px 15px;border:1px solid var(--border);
+ border-radius:12px;background:#fff;color:var(--text);outline:none;
+ transition:.2s
+}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6b36a20}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn{
+ border:0;border-radius:11px;padding:12px 19px;
+ background:var(--navy);color:#fff;font-weight:700;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn.full{width:100%}
-.btn.secondary{background:#edf2ff;color:var(--primary)}
+.btn.secondary{background:var(--gold-light);color:#85652a}
 .btn.danger{background:#fff0f0;color:var(--red)}
-#app{min-height:100vh}
-.topbar{background:#fff;border-bottom:1px solid var(--border);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800}
-.brand-icon{width:42px;height:42px;border-radius:13px;background:#e9efff;color:var(--primary);display:grid;place-items:center}
-.topbar small{display:block;color:var(--muted);font-weight:400}
-.container{max-width:1100px;margin:auto;padding:28px 20px}
-.welcome{margin-bottom:24px}
-.welcome h1{font-size:25px;margin-bottom:5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
-.stat,.panel{background:#fff;border:1px solid var(--border);border-radius:17px;padding:20px}
-.stat span{font-size:13px;color:var(--muted)}
-.stat strong{display:block;font-size:28px;margin-top:7px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{border:1px solid var(--border);background:#fff;color:var(--muted);padding:10px 17px;border-radius:10px}
-.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.panel h2{font-size:19px;margin-bottom:5px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.table-wrap{overflow:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{text-align:right;padding:13px;border-bottom:1px solid var(--border);font-size:13px}
-th{color:var(--muted);font-weight:700;background:#f8faff}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.notice{padding:12px 14px;background:#f0f5ff;color:#3159a8;border-radius:10px;font-size:13px;line-height:1.9;margin:15px 0}
-.message{padding:12px;border-radius:10px;margin:12px 0;font-size:13px;display:none}
+.btn.gold{background:var(--gold);color:#17243b}
+.message{padding:12px;border-radius:11px;margin:12px 0;font-size:13px;display:none}
 .message.error{display:block;background:#fff0f0;color:var(--red)}
 .message.success{display:block;background:#eafaf3;color:#14764f}
-.filebox{border:1px dashed #b8c7e5;border-radius:13px;padding:20px;background:#f9fbff}
-.danger-panel{border:1px solid #f1caca;background:#fffafa;margin-top:22px}
+
+/* Login */
+.login-wrap{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(circle at 15% 15%,#34466c 0,transparent 35%),
+ linear-gradient(135deg,#101a32,#1c2c4b)
+}
+.login-card{
+ background:#fff;width:100%;max-width:430px;padding:36px;
+ border-radius:25px;box-shadow:0 25px 80px #0003;
+ animation:appear .5s ease
+}
+.logo{
+ width:65px;height:65px;background:var(--navy);color:var(--gold);
+ display:grid;place-items:center;border-radius:20px;font-size:29px;
+ font-weight:800;margin-bottom:22px;border:1px solid #d6b36a66
+}
+.login-card h1{font-size:24px;margin-bottom:8px}
+.login-card .btn{margin-top:8px}
+.login-footer{text-align:center;margin-top:25px;font-size:12px;color:var(--muted)}
+
+/* Dashboard */
+#app{min-height:100vh}
+.sidebar{
+ position:fixed;right:0;top:0;bottom:0;width:255px;
+ background:linear-gradient(180deg,var(--navy),#111d38);
+ color:#fff;padding:25px 17px;z-index:10;
+ display:flex;flex-direction:column
+}
+.side-brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}
+.side-logo{
+ width:46px;height:46px;border-radius:14px;background:#263754;
+ color:var(--gold);display:grid;place-items:center;font-size:22px;font-weight:800;
+ border:1px solid #d6b36a55
+}
+.side-brand strong{font-size:16px}
+.side-brand small{display:block;color:#aeb8cb;font-size:11px;margin-top:3px}
+.side-caption{font-size:10px;color:#8190aa;padding:15px 12px 9px}
+.nav-button{
+ width:100%;display:flex;align-items:center;gap:12px;text-align:right;
+ border:0;background:transparent;color:#b9c4d7;padding:13px 14px;
+ border-radius:12px;margin:4px 0;font-size:13px;transition:.2s
+}
+.nav-button:hover{background:#ffffff0d;color:#fff}
+.nav-button.active{
+ background:linear-gradient(90deg,#d6b36a25,#d6b36a12);
+ color:var(--gold);border-right:3px solid var(--gold)
+}
+.nav-icon{width:23px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding-top:17px}
+.admin-mini{display:flex;align-items:center;gap:10px;padding:10px}
+.admin-avatar{
+ width:36px;height:36px;border-radius:50%;background:#d6b36a;
+ color:#17243b;display:grid;place-items:center;font-weight:800
+}
+.admin-mini small{display:block;color:#9eabc0;font-size:10px}
+.logout-side{
+ width:100%;margin-top:12px;padding:11px;border:1px solid #ffffff22;
+ background:#ffffff0b;color:#ffc4c4;border-radius:10px
+}
+.main-area{margin-right:255px;min-height:100vh}
+.topbar{
+ height:76px;background:#fff;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 35px;position:sticky;top:0;z-index:5
+}
+.topbar-title{font-size:15px;font-weight:800}
+.topbar-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.status-pill{
+ background:#eafaf3;color:var(--green);padding:8px 13px;
+ border-radius:30px;font-size:11px;font-weight:700
+}
+.topbar-date{font-size:11px;color:var(--muted)}
+.container{max-width:1250px;margin:auto;padding:32px}
+.welcome{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px
+}
+.welcome h1{font-size:24px;margin-bottom:6px}
+.welcome p{margin:0}
+.welcome-mark{color:var(--gold);font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.stat{
+ background:#fff;border:1px solid var(--border);border-radius:17px;
+ padding:21px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.stat:after{
+ content:"";position:absolute;top:0;right:0;width:4px;height:100%;
+ background:var(--gold)
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{
+ width:42px;height:42px;border-radius:13px;background:#f7efd9;
+ display:grid;place-items:center;font-size:19px
+}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.stat small{font-size:10px;color:var(--muted)}
+.panel{
+ background:#fff;border:1px solid var(--border);border-radius:18px;
+ padding:25px;box-shadow:var(--shadow);animation:appear .3s ease
+}
+.panel h2{font-size:18px;margin-bottom:6px}
+.panel-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:20px
+}
+.panel-head p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+ border:1px solid var(--border);background:#fff;color:var(--muted);
+ padding:11px 19px;border-radius:11px;font-size:13px;font-weight:700;
+ transition:.2s
+}
+.tab:hover{border-color:var(--gold)}
+.tab.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.table-wrap{overflow:auto;margin-top:20px;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:right;padding:15px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:#64718a;background:#f7f8fb;font-weight:800}
+td{color:#34415a}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafbfe}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.notice{
+ padding:14px 16px;background:#f8f5ed;color:#725a2e;
+ border:1px solid #eee2c5;border-radius:12px;font-size:12px;
+ line-height:2;margin:16px 0
+}
+.filebox{
+ border:1px dashed #c6b17e;border-radius:14px;padding:22px;
+ background:#fcfaf5
+}
+.filebox input{background:#fff}
+.danger-panel{border:1px solid #f1d5d5;background:#fffafa;margin-top:22px}
 .danger-panel h2{color:var(--red)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:650px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.container{padding:20px 13px}.topbar{padding:12px}.welcome h1{font-size:21px}.stat{padding:15px}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+.mobile-brand{display:none}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+ .sidebar{width:220px}
+ .main-area{margin-right:220px}
+ .container{padding:25px 18px}
+ .topbar{padding:0 20px}
+}
+@media(max-width:650px){
+ .sidebar{
+  position:fixed;top:auto;bottom:0;right:0;left:0;width:100%;height:70px;
+  padding:7px 8px;background:#101a32;display:flex;flex-direction:row;
+  justify-content:space-around;align-items:center
+ }
+ .side-brand,.side-caption,.sidebar-bottom{display:none}
+ .nav-button{
+  width:auto;flex:1;display:flex;flex-direction:column;gap:3px;
+  justify-content:center;text-align:center;padding:7px 3px;
+  margin:0;font-size:10px;border-radius:9px
+ }
+ .nav-icon{font-size:17px}
+ .nav-button.active{border-right:0;border-bottom:2px solid var(--gold)}
+ .main-area{margin-right:0;padding-bottom:75px}
+ .topbar{height:65px;padding:0 15px}
+ .topbar-date{display:none}
+ .container{padding:21px 13px}
+ .welcome h1{font-size:20px}
+ .welcome-mark{display:none}
+ .stats{grid-template-columns:1fr;gap:11px}
+ .stat{padding:16px}
+ .stat strong{font-size:24px;margin-top:6px}
+ .grid{grid-template-columns:1fr}
+ .panel{padding:18px 14px}
+ .panel-head{align-items:flex-start}
+ .tabs{display:none}
+ .login-card{padding:27px 22px}
+}
 </style>
 </head>
 <body>
 
 <section class="login-wrap" id="loginView">
-<div class="login-card">
-<div class="logo">ع</div>
-<h1>پنل مدیریت کانون علم</h1>
-<p class="muted">برای ورود، ایمیل و رمز مدیر را وارد کنید.</p>
-<form id="loginForm">
-<div class="field"><label>ایمیل مدیر</label><input id="email" type="email" required placeholder="ایمیل حساب مدیر"></div>
-<div class="field"><label>رمز عبور</label><input id="password" type="password" required placeholder="رمز عبور"></div>
-<div id="loginMessage" class="message"></div>
-<button class="btn full" id="loginButton">ورود به پنل مدیریت</button>
-</form>
-<p class="muted" style="margin-top:20px;text-align:center">کانون علم | مرکز آموزشی و علوم ساینسی</p>
-</div>
+ <div class="login-card">
+  <div class="logo">ع</div>
+  <h1>پنل مدیریت کانون علم</h1>
+  <p class="muted">برای ورود، ایمیل و رمز مدیر را وارد کنید.</p>
+  <form id="loginForm">
+   <div class="field"><label>ایمیل مدیر</label><input id="email" type="email" required placeholder="ایمیل حساب مدیر"></div>
+   <div class="field"><label>رمز عبور</label><input id="password" type="password" required placeholder="رمز عبور"></div>
+   <div id="loginMessage" class="message"></div>
+   <button class="btn full gold" id="loginButton">ورود به پنل مدیریت</button>
+  </form>
+  <div class="login-footer">کانون علم | مرکز آموزشی و علوم ساینسی</div>
+ </div>
 </section>
 
 <section id="app" class="hidden">
-<header class="topbar">
-<div class="brand"><div class="brand-icon">ع</div><div>کانون علم<small>پنل مدیریت</small></div></div>
-<button class="btn danger" id="logoutButton">خروج</button>
-</header>
+ <aside class="sidebar">
+  <div class="side-brand">
+   <div class="side-logo">ع</div>
+   <div><strong>کانون علم</strong><small>سیستم مدیریت آموزشی</small></div>
+  </div>
+  <div class="side-caption">مدیریت سیستم</div>
+  <button class="nav-button active" data-tab="students"><span class="nav-icon">♙</span>شاگردان</button>
+  <button class="nav-button" data-tab="exams"><span class="nav-icon">▤</span>امتحانات</button>
+  <button class="nav-button" data-tab="results"><span class="nav-icon">▣</span>ثبت نتایج</button>
+  <div class="sidebar-bottom">
+   <div class="admin-mini">
+    <div class="admin-avatar">م</div>
+    <div><strong style="font-size:12px">مدیر کانون</strong><small>مدیر سیستم</small></div>
+   </div>
+   <button class="logout-side" id="logoutButton">↪ خروج از حساب</button>
+  </div>
+ </aside>
 
-<main class="container">
-<div class="welcome">
-<h1>خوش آمدید، مدیر عزیز!</h1>
-<p class="muted">مدیریت شاگردان، امتحانات و نتایج در یک‌جا.</p>
-</div>
+ <div class="main-area">
+  <header class="topbar">
+   <div>
+    <div class="topbar-title">مدیریت کانون علم</div>
+    <div class="topbar-sub">مرکز آموزشی و علوم ساینسی</div>
+   </div>
+   <div class="topbar-right">
+    <span class="topbar-date" id="todayDate"></span>
+    <span class="status-pill">● سیستم فعال</span>
+   </div>
+  </header>
 
-<div class="stats">
-<div class="stat"><span>تعداد شاگردان</span><strong id="studentCount">۰</strong></div>
-<div class="stat"><span>تعداد امتحانات</span><strong id="examCount">۰</strong></div>
-<div class="stat"><span>وضعیت سیستم</span><strong style="font-size:19px;color:var(--green)">فعال</strong></div>
-</div>
+  <main class="container">
+   <div class="welcome">
+    <div>
+     <h1>خوش آمدید، مدیر عزیز!</h1>
+     <p class="muted">به پنل مدیریت کانون علم خوش آمدید.</p>
+    </div>
+    <div class="welcome-mark">✦</div>
+   </div>
 
-<div class="tabs">
-<button class="tab active" data-tab="students">شاگردان</button>
-<button class="tab" data-tab="exams">امتحانات</button>
-<button class="tab" data-tab="results">ثبت نتایج</button>
-</div>
+   <div class="stats">
+    <div class="stat">
+     <div class="stat-top"><span>تعداد شاگردان ثبت‌شده</span><div class="stat-icon">♙</div></div>
+     <strong id="studentCount">۰</strong><small>شاگردان پنل مدیریت</small>
+    </div>
+    <div class="stat">
+     <div class="stat-top"><span>تعداد امتحانات</span><div class="stat-icon">▤</div></div>
+     <strong id="examCount">۰</strong><small>امتحانات ایجادشده</small>
+    </div>
+    <div class="stat">
+     <div class="stat-top"><span>وضعیت سیستم</span><div class="stat-icon">✓</div></div>
+     <strong style="font-size:22px;color:var(--green)">فعال</strong><small>ارتباط با سیستم مدیریت</small>
+    </div>
+   </div>
 
-<section class="panel" id="studentsSection">
-<div class="panel-head">
-<div><h2>مدیریت شاگردان</h2><p class="muted">ثبت شاگرد جدید و مشاهده فهرست شاگردان</p></div>
-<button class="btn secondary" id="refreshStudents">تازه‌سازی</button>
-</div>
-<form id="studentForm">
-<div class="grid">
-<div class="field"><label>نام شاگرد</label><input id="studentName" required maxlength="150" placeholder="مثلاً احمد محمدی"></div>
-<div class="field"><label>کود شاگرد (فقط عدد)</label><input id="studentCode" required inputmode="numeric" maxlength="30" placeholder="مثلاً 1025"></div>
-</div>
-<button class="btn" id="addStudentButton">ثبت شاگرد</button>
-</form>
-<div id="studentMessage" class="message"></div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>نام شاگرد</th><th>کود شاگرد</th><th>تاریخ ثبت</th></tr></thead>
-<tbody id="studentsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
-</table>
-</div>
-</section>
+   <div class="tabs">
+    <button class="tab active" data-tab="students">♙ شاگردان</button>
+    <button class="tab" data-tab="exams">▤ امتحانات</button>
+    <button class="tab" data-tab="results">▣ ثبت نتایج</button>
+   </div>
 
-<section class="panel hidden" id="examsSection">
-<div class="panel-head">
-<div><h2>مدیریت امتحانات</h2><p class="muted">ایجاد امتحان جدید</p></div>
-<button class="btn secondary" id="refreshExams">تازه‌سازی</button>
-</div>
-<form id="examForm">
-<div class="grid">
-<div class="field"><label>نام امتحان</label><input id="examTitle" required placeholder="مثلاً امتحان هفته اول"></div>
-<div class="field">
-<label>مضمون</label>
-<select id="examSubject" required>
-<option value="">انتخاب مضمون</option>
-<option>بیولوژی</option><option>پشتو</option><option>تاریخ</option><option>جغرافیه</option>
-<option>تعلیم و تربیه</option><option>اسلامی</option><option>تفسیر شریف</option>
-<option>جیولوژی</option><option>ریاضیات</option><option>فزیک</option><option>کیمیا</option><option>سایر</option>
-</select>
-</div>
-<div class="field"><label>تاریخ امتحان</label><input id="examDate" type="date" required></div>
-</div>
-<button class="btn" id="addExamButton">ایجاد امتحان</button>
-</form>
-<div id="examMessage" class="message"></div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>نام امتحان</th><th>مضمون</th><th>تاریخ</th></tr></thead>
-<tbody id="examsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
-</table>
-</div>
-</section>
+   <section class="panel" id="studentsSection">
+    <div class="panel-head">
+     <div><h2>مدیریت شاگردان</h2><p class="muted">ثبت شاگرد جدید و مشاهده فهرست شاگردان</p></div>
+     <button class="btn secondary" id="refreshStudents">↻ تازه‌سازی</button>
+    </div>
+    <form id="studentForm">
+     <div class="grid">
+      <div class="field"><label>نام شاگرد</label><input id="studentName" required maxlength="150" placeholder="مثلاً احمد محمدی"></div>
+      <div class="field"><label>کود شاگرد (فقط عدد)</label><input id="studentCode" required inputmode="numeric" maxlength="30" placeholder="مثلاً 1025"></div>
+     </div>
+     <button class="btn gold" id="addStudentButton">+ ثبت شاگرد</button>
+    </form>
+    <div id="studentMessage" class="message"></div>
+    <div class="table-wrap">
+     <table>
+      <thead><tr><th>نام شاگرد</th><th>کود شاگرد</th><th>تاریخ ثبت</th></tr></thead>
+      <tbody id="studentsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
+     </table>
+    </div>
+   </section>
 
-<section class="panel hidden" id="resultsSection">
-<h2>واردکردن نتایج امتحان</h2>
-<p class="muted">نتایج را از فایل اکسل یا CSV یک‌باره وارد کنید.</p>
+   <section class="panel hidden" id="examsSection">
+    <div class="panel-head">
+     <div><h2>مدیریت امتحانات</h2><p class="muted">ایجاد امتحان جدید و مشاهده امتحانات</p></div>
+     <button class="btn secondary" id="refreshExams">↻ تازه‌سازی</button>
+    </div>
+    <form id="examForm">
+     <div class="grid">
+      <div class="field"><label>نام امتحان</label><input id="examTitle" required placeholder="مثلاً امتحان هفته اول"></div>
+      <div class="field">
+       <label>مضمون</label>
+       <select id="examSubject" required>
+        <option value="">انتخاب مضمون</option>
+        <option>بیولوژی</option><option>پشتو</option><option>تاریخ</option><option>جغرافیه</option>
+        <option>تعلیم و تربیه</option><option>اسلامی</option><option>تفسیر شریف</option>
+        <option>جیولوژی</option><option>ریاضیات</option><option>فزیک</option><option>کیمیا</option><option>سایر</option>
+       </select>
+      </div>
+      <div class="field"><label>تاریخ امتحان</label><input id="examDate" type="date" required></div>
+     </div>
+     <button class="btn gold" id="addExamButton">+ ایجاد امتحان</button>
+    </form>
+    <div id="examMessage" class="message"></div>
+    <div class="table-wrap">
+     <table>
+      <thead><tr><th>نام امتحان</th><th>مضمون</th><th>تاریخ</th></tr></thead>
+      <tbody id="examsTable"><tr><td colspan="3" class="empty">در حال دریافت اطلاعات...</td></tr></tbody>
+     </table>
+    </div>
+   </section>
 
-<div class="notice">
-سرستون‌های فایل:
-<br><strong>نام شاگرد (اختیاری) | کود شاگرد (اختیاری) | نمرات | نمره پوره</strong>
-<br>حداقل یکی از دو ستون نام یا کود باید وجود داشته باشد. نمرات و نمره پوره ضروری است.
-</div>
+   <section class="panel hidden" id="resultsSection">
+    <h2>واردکردن نتایج امتحان</h2>
+    <p class="muted">نتایج شاگردان را از فایل اکسل یا CSV وارد کنید.</p>
+    <div class="notice">
+     <strong>سرستون‌های فایل:</strong><br>
+     نام شاگرد (اختیاری) | کود شاگرد (اختیاری) | نمرات | نمره پوره<br>
+     حداقل یکی از دو ستون نام یا کود باید موجود باشد. نمرات و نمره پوره ضروری است.
+    </div>
+    <div class="field">
+     <label>انتخاب امتحان</label>
+     <select id="resultExam"><option value="">انتخاب امتحان</option></select>
+    </div>
+    <div class="filebox">
+     <label>انتخاب فایل اکسل یا CSV</label>
+     <input type="file" id="csvFile" accept=".xlsx,.xls,.csv">
+     <p class="muted">فایل‌های Excel و CSV پشتیبانی می‌شوند. معلومات باید در صفحه اول فایل باشد.</p>
+    </div>
+    <div class="notice">
+     <strong>نمونه اول: فقط کود شاگرد</strong><br>
+     1001 | 85 | 100<br>1002 | 90 | 100<br><br>
+     <strong>نمونه دوم: فقط نام شاگرد</strong><br>
+     احمد محمدی | 85 | 100<br>محمود احمدی | 90 | 100<br><br>
+     <strong>نمونه سوم: نام و کود هر دو</strong><br>
+     احمد محمدی | 1001 | 85 | 100
+    </div>
+    <div id="importMessage" class="message"></div>
+    <button class="btn gold" id="importButton">↑ واردکردن نتایج</button>
+   </section>
 
-<div class="field">
-<label>انتخاب امتحان</label>
-<select id="resultExam"><option value="">انتخاب امتحان</option></select>
-</div>
-
-<div class="filebox">
-<label>انتخاب فایل اکسل یا CSV</label>
-<input type="file" id="csvFile" accept=".xlsx,.xls,.csv">
-<p class="muted">فایل‌های Excel و CSV پشتیبانی می‌شوند. معلومات باید در صفحه اول فایل باشد.</p>
-</div>
-
-<div class="notice">
-<strong>نمونه اول: فقط کود شاگرد</strong>
-<br>1001 | 85 | 100
-<br>1002 | 90 | 100
-<br><br><strong>نمونه دوم: فقط نام شاگرد</strong>
-<br>احمد محمدی | 85 | 100
-<br>محمود احمدی | 90 | 100
-<br><br><strong>نمونه سوم: نام و کود هر دو</strong>
-<br>احمد محمدی | 1001 | 85 | 100
-</div>
-
-<div id="importMessage" class="message"></div>
-<button class="btn" id="importButton">واردکردن نتایج</button>
-</section>
-
-<section class="panel danger-panel">
-<h2>پاک‌سازی تمام معلومات</h2>
-<p class="muted">این کار تمام شاگردان، امتحانات و نتایج را حذف می‌کند؛ حساب مدیر باقی می‌ماند.</p>
-<div id="deleteMessage" class="message"></div>
-<button class="btn danger" id="deleteAllButton">حذف تمام معلومات قبلی</button>
-</section>
-</main>
-
-<footer>کانون علم | سیستم مدیریت نتایج امتحانات</footer>
+   <section class="panel danger-panel">
+    <h2>پاک‌سازی تمام معلومات</h2>
+    <p class="muted">این کار تمام شاگردان، امتحانات و نتایج را حذف می‌کند؛ حساب مدیر باقی می‌ماند.</p>
+    <div id="deleteMessage" class="message"></div>
+    <button class="btn danger" id="deleteAllButton">حذف تمام معلومات قبلی</button>
+   </section>
+  </main>
+  <footer>کانون علم | سیستم مدیریت نتایج امتحانات</footer>
+ </div>
 </section>
 
 <script type="module">
@@ -209,6 +397,8 @@ const SUPABASE_URL = "https://pqkaddduaevquvdmnefr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_48ZHKRFQcoqm5-bXC9O3Ig_XVlUFvjj";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
+
+$("todayDate").textContent = new Date().toLocaleDateString("fa-AF");
 
 function showMessage(id,text,type="success"){
  const el=$(id);el.textContent=text;el.className="message "+type;
@@ -325,14 +515,16 @@ $("examForm").addEventListener("submit",async e=>{
 $("refreshStudents").addEventListener("click",()=>loadStudents().catch(e=>showMessage("studentMessage",e.message,"error")));
 $("refreshExams").addEventListener("click",()=>loadExams().catch(e=>showMessage("examMessage",e.message,"error")));
 
-document.querySelectorAll(".tab").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  ["students","exams","results"].forEach(name=>{
-   $(name+"Section").classList.toggle("hidden",button.dataset.tab!==name);
-  });
+function switchTab(name){
+ document.querySelectorAll(".tab,.nav-button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===name);
  });
+ ["students","exams","results"].forEach(section=>{
+  $(section+"Section").classList.toggle("hidden",section!==name);
+ });
+}
+document.querySelectorAll(".tab,.nav-button").forEach(button=>{
+ button.addEventListener("click",()=>switchTab(button.dataset.tab));
 });
 
 function parseCSV(text){
@@ -368,9 +560,10 @@ async function readSpreadsheet(file){
 function cleanHeader(value){
  return String(value??"").trim().replace(/^\uFEFF/,"").replace(/\s+/g," ");
 }
-
 function cleanNumber(value){
- return String(value??"").trim().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+ return String(value??"").trim()
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
 $("importButton").addEventListener("click",async()=>{
@@ -382,27 +575,23 @@ $("importButton").addEventListener("click",async()=>{
  if(!examId)return showMessage("importMessage","اول امتحان را انتخاب کنید.","error");
  if(!file)return showMessage("importMessage","لطفاً فایل اکسل یا CSV را انتخاب کنید.","error");
 
- button.disabled=true;
- button.textContent="در حال واردکردن...";
+ button.disabled=true;button.textContent="در حال واردکردن...";
 
  try{
   const csv=await readSpreadsheet(file);
   if(csv.length<2)throw new Error("فایل خالی است یا معلومات کافی ندارد.");
 
   const headers=csv[0].map(cleanHeader);
-
   const nameIndex=headers.indexOf("نام شاگرد");
   const codeIndex=headers.indexOf("کود شاگرد");
   const scoreIndex=headers.indexOf("نمرات");
   const maxIndex=headers.indexOf("نمره پوره");
 
-  if(scoreIndex===-1||maxIndex===-1){
+  if(scoreIndex===-1||maxIndex===-1)
    throw new Error("دو سرستون نمرات و نمره پوره حتماً باید موجود باشند.");
-  }
 
-  if(nameIndex===-1&&codeIndex===-1){
+  if(nameIndex===-1&&codeIndex===-1)
    throw new Error("حداقل یکی از سرستون‌های نام شاگرد یا کود شاگرد باید موجود باشد.");
-  }
 
   const rows=csv.slice(1)
    .filter(r=>r.some(v=>String(v).trim()!==""))
@@ -417,74 +606,45 @@ $("importButton").addEventListener("click",async()=>{
 
   for(let i=0;i<rows.length;i++){
    const r=rows[i];
-
-   if(!r.full_name&&!r.student_code){
+   if(!r.full_name&&!r.student_code)
     throw new Error(`در ردیف ${i+2} نام و کود هر دو خالی است.`);
-   }
-
-   if(r.student_code&&!/^[0-9]{1,30}$/.test(r.student_code)){
+   if(r.student_code&&!/^[0-9]{1,30}$/.test(r.student_code))
     throw new Error(`کود شاگرد در ردیف ${i+2} معتبر نیست.`);
-   }
-
-   if(
-    String(csv[i+1][scoreIndex]??"").trim()===""||
-    String(csv[i+1][maxIndex]??"").trim()===""
-   ){
+   if(String(csv[i+1][scoreIndex]??"").trim()===""||
+      String(csv[i+1][maxIndex]??"").trim()==="")
     throw new Error(`نمره یا نمره پوره در ردیف ${i+2} خالی است.`);
-   }
-
-   if(
-    !Number.isFinite(r.score)||
-    !Number.isFinite(r.max_score)||
-    r.max_score<=0||
-    r.score<0||
-    r.score>r.max_score
-   ){
+   if(!Number.isFinite(r.score)||!Number.isFinite(r.max_score)||
+      r.max_score<=0||r.score<0||r.score>r.max_score)
     throw new Error(`نمرات در ردیف ${i+2} معتبر نیست.`);
-   }
   }
 
   const result=await adminAction("import_results",{exam_id:examId,rows});
-
-  showMessage(
-   "importMessage",
-   `${faNumber(result.imported)} نتیجه با موفقیت وارد شد.`
-  );
-
+  showMessage("importMessage",`${faNumber(result.imported)} نتیجه با موفقیت وارد شد.`);
   $("csvFile").value="";
  }catch(error){
   showMessage("importMessage",error.message,"error");
  }finally{
-  button.disabled=false;
-  button.textContent="واردکردن نتایج";
+  button.disabled=false;button.textContent="↑ واردکردن نتایج";
  }
 });
 
 $("deleteAllButton").addEventListener("click",async()=>{
  const first=confirm("هشدار! تمام شاگردان، امتحانات و نتایج حذف می‌شوند. حساب مدیر باقی می‌ماند. ادامه می‌دهید؟");
  if(!first)return;
-
  const second=prompt('برای تأیید نهایی، دقیقاً بنویسید: حذف تمام معلومات');
  if(second!=="حذف تمام معلومات"){
   showMessage("deleteMessage","تأیید درست نبود؛ هیچ چیزی حذف نشد.","error");
   return;
  }
-
  const button=$("deleteAllButton");
- button.disabled=true;
- button.textContent="در حال پاک‌سازی...";
+ button.disabled=true;button.textContent="در حال پاک‌سازی...";
  clearMessage("deleteMessage");
-
  try{
   await adminAction("delete_all_data",{confirmation:"DELETE_ALL_DATA"});
   showMessage("deleteMessage","تمام شاگردان، امتحانات و نتایج حذف شدند. حساب مدیر محفوظ است.");
   await refreshAll();
- }catch(error){
-  showMessage("deleteMessage",error.message,"error");
- }finally{
-  button.disabled=false;
-  button.textContent="حذف تمام معلومات قبلی";
- }
+ }catch(error){showMessage("deleteMessage",error.message,"error");}
+ finally{button.disabled=false;button.textContent="حذف تمام معلومات قبلی";}
 });
 
 const {data:initialSession}=await supabase.auth.getSession();
