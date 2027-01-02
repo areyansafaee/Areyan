@@ -429,7 +429,7 @@ resultsButton.textContent = "لطفاً منتظر بمانید...";
 resultsMessage.textContent = "در حال جستجوی نتایج شما...";
 
 try {
-const response = await fetch(`${SUPABASE_URL}/functions/v1/student-results`, {
+const response = await fetch(`${SUPABASE_URL}/functions/v1/students-results-`, {
 method: "POST",
 headers: {
 "Content-Type": "application/json",
